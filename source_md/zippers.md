@@ -78,7 +78,7 @@ changeToP (Node x l (Node y (Node _ m n) r)) = Node x l (Node y (Node 'P' m n) r
 Yuck!
 Not only is this rather ugly, it's also kind of confusing.
 What happens here?
-Well, we pattern match on our tree and name its root element `x` (that's becomes the `'P'` in the root) and its left subtree `l`.
+Well, we pattern match on our tree and name its root element `x` (that becomes the `'P'` in the root) and its left subtree `l`.
 Instead of giving a name to its right subtree, we further pattern match on it.
 We continue this pattern matching until we reach the subtree whose root is our `'W'`.
 Once we've done this, we rebuild the tree, only the subtree that contained the `'W'` at its root now has a `'P'`.
@@ -92,7 +92,7 @@ Here it is:
 data Direction = L | R deriving (Show)
 type Directions = [Direction]
 
-changeToP :: Directions-> Tree Char -> Tree Char
+changeToP :: Directions -> Tree Char -> Tree Char
 changeToP (L:ds) (Node x l r) = Node x (changeToP ds l) r
 changeToP (R:ds) (Node x l r) = Node x l (changeToP ds r)
 changeToP [] (Node _ l r) = Node 'P' l r
