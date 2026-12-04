@@ -217,7 +217,7 @@ However, you can make a mapping by using one of the auxiliary functions like `Ma
 Remember, value constructors are just functions that take the fields as parameters and return a value of some type (like `Shape`) as a result.
 So when we choose not to export them, we just prevent the person importing our module from using those functions, but if some other functions that are exported return a type, we can use them to make values of our custom data types.
 
-Not exporting the value constructors of a data types makes them more abstract in such a way that we hide their implementation.
+Not exporting the value constructors of data types makes them more abstract in such a way that we hide their implementation.
 Also, whoever uses our module can't pattern match against the value constructors.
 
 ## Record syntax {#record-syntax}
@@ -882,7 +882,8 @@ data Either a b = Left a | Right b deriving (Eq, Ord, Read, Show)
 
 It has two value constructors.
 If the `Left` is used, then its contents are of type `a` and if `Right` is used, then its contents are of type `b`.
-So we can use this type to encapsulate a value of one type or another and then when we get a value of type `Either a b`, we usually pattern match on both `Left` and `Right` and we different stuff based on which one of them it was.
+So we can use this type to encapsulate a value of one type or another.
+Then, when we get a value of type `Either a b`, we usually pattern match on both `Left` and `Right`, and we do different stuff based on which one of them it was.
 
 ```{.haskell:hs}
 ghci> Right 20
@@ -1040,7 +1041,7 @@ data List a = Empty | a :-: (List a) deriving (Show, Read, Eq, Ord)
 First off, we notice a new syntactic construct, the fixity declarations.
 When we define functions as operators, we can use that to give them a fixity (but we don't have to).
 A fixity states how tightly the operator binds and whether it's left-associative or right-associative.
-For instance, `*`'s fixity is `infixl 7 *` and `+`'s fixity is `infixl 6`.
+For instance, `*`'s fixity is `infixl 7` and `+`'s fixity is `infixl 6`.
 That means that they're both left-associative (`4 * 3 * 2` is `(4 * 3) * 2`) but `*` binds tighter than `+`, because it has a greater fixity, so `5 * 4 + 3` is `(5 * 4) + 3`.
 
 Otherwise, we just wrote `a :-: (List a)` instead of `Cons a (List a)`.
