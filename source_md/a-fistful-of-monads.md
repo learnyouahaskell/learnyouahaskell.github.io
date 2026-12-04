@@ -728,7 +728,7 @@ routine =
 
 See how in the case of success, the tuple inside `Just (0,0)` becomes `start`, the result of `landLeft 2 start` becomes `first`, etc.
 
-If we want to throw the Pierre a banana peel in `do` notation, we can do the following:
+If we want to throw Pierre a banana peel in `do` notation, we can do the following:
 
 ```{.haskell:hs}
 routine :: Maybe Pole
@@ -745,7 +745,7 @@ We sequence the monadic value but we ignore its result because we don't care wha
 
 When to use `do` notation and when to explicitly use `>>=` is up to you.
 I think this example lends itself to explicitly writing `>>=` because each step relies specifically on the result of the previous one.
-With `do` notation, we had to specifically write on which pole the birds are landing, but every time we used that came directly before.
+With `do` notation, we had to specifically write on which pole the birds are landing, but every time we used what came directly before.
 But still, it gave us some insight into `do` notation.
 
 In `do` notation, when we bind monadic values to names, we can utilize pattern matching, just like in `let` expressions and function parameters.
