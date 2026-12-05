@@ -156,14 +156,25 @@ body.dark-mode #newsplash::before {
 /* Ensure content is above the overlay and constrain width to prevent overflow */
 /* The text div is absolutely positioned, so we need to constrain it with explicit left/right */
 /* Parent container is 880px wide, text should wrap within it with proper margins */
-body.dark-mode #newsplash > .newsplash__text {
-    position: absolute !important; /* Keep original positioning */
-    z-index: 1;
-    left: 0 !important;
-    right: 20px !important; /* 20px margin on the right to prevent overflow */
-    padding-left: 20px; /* Match the left padding to keep text centered */
-    padding-right: 20px; /* Additional padding for safety */
-    box-sizing: border-box;
+/* Narrower screens use a flowing layout instead (see index.html) */
+@media screen and (min-width: 900px) {
+    body.dark-mode #newsplash > .newsplash__text {
+        position: absolute !important; /* Keep original positioning */
+        z-index: 1;
+        left: 0 !important;
+        right: 20px !important; /* 20px margin on the right to prevent overflow */
+        padding-left: 20px; /* Match the left padding to keep text centered */
+        padding-right: 20px; /* Additional padding for safety */
+        box-sizing: border-box;
+    }
+}
+
+@media screen and (max-width: 899px) {
+    /* Dim the whole panel like the picture on wide screens: the text stays
+       above the overlay, the pictures under it */
+    body.dark-mode #newsplash.newsplash {
+        background-color: #67A8CD !important;
+    }
 }
 
 body.dark-mode .newsplash a.nostarchlink {
