@@ -11,7 +11,7 @@
         Packed with artwork, pop culture references, and most importantly, useful example code, this guide teaches functional fundamentals in a way you never thought possible.'>
     <meta name="keywords" content="computer science learn me a haskell learnyouahaskell haskell learning programming coding functional Learn You a Haskell for Great Good LYAH open source guide manual Miran Lipovaca wiki course teach">
     <link rel="canonical" href="https://learnyouahaskell.github.io/" />
-    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/style.css">
@@ -51,6 +51,9 @@
         .newsplash--long {
             background-image: url(assets/images/newsplash-new-long.webp);
         }
+        .newsplash__header {
+            display: none;
+        }
         .newsplash__text {
             position: absolute;
             top: 235px;
@@ -88,6 +91,63 @@
             top: 662px;
         }
 
+        /* Too narrow for the 880px splash: show the top of the picture as a
+           header, let the text flow, and cut the buttons out of the picture */
+        @media screen and (max-width: 899px) {
+            .newsplash,
+            .newsplash--long {
+                width: auto;
+                max-width: 840px;
+                height: auto;
+                padding: 0 16px 24px;
+                background-image: none;
+            }
+            .newsplash__header {
+                display: block;
+                aspect-ratio: 840 / 210;
+                /* Keep the sun's speech bubble clear of the dark mode toggle */
+                margin: 0 40px 16px -16px;
+                background: url(assets/images/newsplash-new-short.webp) no-repeat 0 0 / 100% auto;
+            }
+            .newsplash__text {
+                position: relative;
+                z-index: 1;
+                top: auto;
+                height: auto;
+            }
+            .newsplash__buttons {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: center;
+                gap: 8px 16px;
+                margin-bottom: 16px;
+            }
+            .splash-button {
+                position: static;
+                overflow: hidden;
+                background: url(assets/images/newsplash-new-short.webp) no-repeat;
+            }
+            /* Boxes around each drawn button in the picture */
+            #faq-button {
+                order: 3;
+                width: 277px;
+                height: 57px;
+                background-position: -107px -547px;
+            }
+            #book-button {
+                order: 2;
+                width: 161px;
+                height: 144px;
+                background-position: -436px -484px;
+            }
+            #read-button {
+                order: 1;
+                width: 154px;
+                height: 130px;
+                background-position: -635px -499px;
+            }
+        }
     </style>
     <link rel="icon" href="assets/images/favicon.png" type="image/png">
 </head>
@@ -103,6 +163,7 @@
         <div class="support-ukraine__label support-ukraine__label--ru">Пожертвуйте на поддержку детей Украины.</div>
     </a>
     <div id="newsplash" class="newsplash">
+        <div class="newsplash__header" aria-hidden="true"></div>
         <div class="newsplash__text">
             <h1 style="display: none;">A guide to Haskell programming language</h1>
             <p>
