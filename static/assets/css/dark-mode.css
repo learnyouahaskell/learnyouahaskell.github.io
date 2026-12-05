@@ -135,7 +135,6 @@ body.dark-mode {
 }
 
 body.dark-mode #newsplash {
-    color: #e0e0e0;
     background-color: #1a1a1a !important;
     position: relative;
     overflow: hidden; /* Prevent content from spilling outside the container */
@@ -157,7 +156,7 @@ body.dark-mode #newsplash::before {
 /* Ensure content is above the overlay and constrain width to prevent overflow */
 /* The text div is absolutely positioned, so we need to constrain it with explicit left/right */
 /* Parent container is 880px wide, text should wrap within it with proper margins */
-body.dark-mode #newsplash > div[style*="position:absolute"] {
+body.dark-mode #newsplash > .newsplash__text {
     position: absolute !important; /* Keep original positioning */
     z-index: 1;
     left: 0 !important;
