@@ -33,6 +33,61 @@
             padding-top: 10px;
             background-color: #67A7CD;
         }
+
+        /* The splash: text and click areas are placed over a drawn background
+           that has the clouds and the sun on top and the buttons at the bottom */
+        .newsplash {
+            width: 880px;
+            height: 800px;
+            margin: 0px auto 0 auto;
+            background-repeat: no-repeat;
+            background-image: url(assets/images/newsplash-new-short.webp);
+            position: relative;
+            font-size: 16px;
+            color: white;
+            text-shadow: #24536F -1px 1px 1px;
+        }
+        /* The same picture with the buttons lower, to fit the "why fork" text */
+        .newsplash--long {
+            background-image: url(assets/images/newsplash-new-long.webp);
+        }
+        .newsplash__text {
+            position: absolute;
+            top: 235px;
+            height: 235px;
+            line-height: 24px;
+        }
+        .splash-button {
+            display: block;
+            text-indent: -9999px;
+            position: absolute;
+        }
+        #faq-button {
+            width: 265px;
+            height: 100px;
+            top: 535px;
+            left: 110px;
+        }
+        #book-button {
+            width: 167px;
+            height: 143px;
+            top: 477px;
+            left: 434px;
+        }
+        #read-button {
+            width: 167px;
+            height: 143px;
+            top: 477px;
+            left: 638px;
+        }
+        .newsplash--long #faq-button {
+            top: 720px;
+        }
+        .newsplash--long #book-button,
+        .newsplash--long #read-button {
+            top: 662px;
+        }
+
     </style>
     <link rel="icon" href="assets/images/favicon.png" type="image/png">
 </head>
@@ -47,9 +102,8 @@
         <div class="support-ukraine__label support-ukraine__label--en">Donate to support the children of Ukraine.</div>
         <div class="support-ukraine__label support-ukraine__label--ru">Пожертвуйте на поддержку детей Украины.</div>
     </a>
-    <div id="newsplash" class="newsplash"
-        style="width:880px;height:800px;margin:0px auto 0 auto;background-repeat:no-repeat;background-image:url(assets/images/newsplash-new-short.webp);position:relative;font-size:16px;color:white;text-shadow:#24536F -1px 1px 1px">
-        <div style="position:absolute;top:235px;height:235px;line-height:24px;">
+    <div id="newsplash" class="newsplash">
+        <div class="newsplash__text">
             <h1 style="display: none;">A guide to Haskell programming language</h1>
             <p>
                 Hey yo! This is an up-to-date <strong style="color: greenyellow">open-source</strong> fork of the original
@@ -83,15 +137,14 @@
                 encourage you to buy a copy!
             </p>
         </div>
-        <a id="faq-button" href="faq.html"
-            style="display:block;text-indent:-9999px;position:absolute;width:265px;height:100px;top:535px;left:110px;">
-            Got questions? Read the FAQ</a>
-        <a rel="nofollow" id="book-button" href="https://nostarch.com/lyah.htm"
-            style="display:block;text-indent:-9999px;position:absolute;width:167px;height:143px;top:477px;left:434px;">
-            Buy it!</a>
-        <a id="read-button" href="chapters.html"
-            style="display:block;text-indent:-9999px;position:absolute;width:167px;height:143px;top:477px;left:638px;">
-            Read it online!</a>
+        <div class="newsplash__buttons">
+            <a id="faq-button" class="splash-button" href="faq.html">
+                Got questions? Read the FAQ</a>
+            <a rel="nofollow" id="book-button" class="splash-button" href="https://nostarch.com/lyah.htm">
+                Buy it!</a>
+            <a id="read-button" class="splash-button" href="chapters.html">
+                Read it online!</a>
+        </div>
 
         <!-- GitHub star button -->
         <div style="text-shadow: none;">
