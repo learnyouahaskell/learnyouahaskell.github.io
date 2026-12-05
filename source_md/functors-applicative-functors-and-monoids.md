@@ -1537,7 +1537,7 @@ That's why when making instances, we have to make sure they follow these laws:
 * `x <> mempty = x`{.label .law}
 * `(x <> y) <> z = x <> (y <> z)`{.label .law}
 
-The first two state that `mempty` has to act as the identity with respect to `<>` and the third says that `<>` has to be associative i.e. that it the order in which we use `<>` to reduce several monoid values into one doesn't matter.
+The first two state that `mempty` has to act as the identity with respect to `<>` and the third says that `<>` has to be associative i.e. that the order in which we use `<>` to reduce several monoid values into one doesn't matter.
 Haskell doesn't enforce these laws, so we as the programmer have to be careful that our instances do indeed obey them.
 
 ### Lists are monoids 
@@ -1687,7 +1687,7 @@ newtype Any = Any { getAny :: Bool }
     deriving (Eq, Ord, Read, Show, Bounded)
 ```
 
-Its instance looks goes like so:
+Its instance goes like so:
 
 ```{.haskell:hs}
 instance Monoid Any where
