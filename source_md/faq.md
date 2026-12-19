@@ -13,6 +13,7 @@ Sure, it's licensed under a [creative commons](https://creativecommons.org/licen
 Yes! Readers have translated it into other languages:
 
 * [Polish](https://haskell.drugimozg.eu/lyah/pl/){rel=nofollow}
+* [Portuguese (Brazilian)](https://wendrxw.github.io/learnyouahaskell_ptbr/){rel=nofollow}
 
 Made a translation of your own? Tell us about it in the [discussions](https://github.com/learnyouahaskell/learnyouahaskell.github.io/discussions){rel=nofollow} and we'll add it here.
 
