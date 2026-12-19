@@ -22,7 +22,7 @@ The whole thing is completely free to read online, but the original is also avai
 - [ ] refactor web code
 - [ ] make UI more modern (whilst retaining as much of the original "feel" as possible)
 - [x] make content pages mobile-friendly (*still needs work)
-- [ ] make index page mobile-friendly
+- [x] make index page mobile-friendly
 - [x] prepare "content edit request" interface on GitHub
 - [ ] add exercises
 - [ ] update content (just overall, the outdated parts)
