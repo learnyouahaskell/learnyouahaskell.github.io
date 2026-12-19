@@ -8,6 +8,14 @@ title: "FAQ"
 
 Sure, it's licensed under a [creative commons](https://creativecommons.org/licenses/by-nc-sa/3.0/){rel=license} license, so you can share and change this, as long as you do it with a smile on your face and for non-commercial purposes.
 
+## Is this book available in other languages? 
+
+Yes! Readers have translated it into other languages:
+
+* [Polish](https://haskell.drugimozg.eu/lyah/pl/){rel=nofollow}
+
+Made a translation of your own? Tell us about it in the [discussions](https://github.com/learnyouahaskell/learnyouahaskell.github.io/discussions){rel=nofollow} and we'll add it here.
+
 ## Do you recommend any other Haskell reading material? 
 
 There are many excellent Haskell tutorials available, but it’s also worth highlighting the official [Haskell](https://www.haskell.org/documentation/){rel=nofollow} documentation. It provides a well-structured set of learning materials spanning beginner and intermediate topics.
