@@ -1983,7 +1983,7 @@ But we already know these functions, what's so new about this?
 Let's compare the types of `Foldable`'s `foldr` and the `foldr` from the `Prelude` to see how they differ:
 
 ```{.haskell:hs}
-ghci> :t foldr
+ghci> :t +d foldr
 foldr :: (a -> b -> b) -> b -> [a] -> b
 ghci> :t F.foldr
 F.foldr :: Foldable t => (a -> b -> b) -> b -> t a -> b

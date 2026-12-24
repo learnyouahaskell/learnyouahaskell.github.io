@@ -402,7 +402,7 @@ ghci> find (>4) [1,2,3,4,5,6]
 Just 5
 ghci> find (>9) [1,2,3,4,5,6]
 Nothing
-ghci> :t find
+ghci> :t +d find
 find :: (a -> Bool) -> [a] -> Maybe a
 ```
 
