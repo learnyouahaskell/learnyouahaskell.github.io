@@ -130,7 +130,7 @@ From the definition of sections, `(-4)` would result in a function that takes a 
 However, for convenience, `(-4)` means minus four.
 So if you want to make a function that subtracts 4 from the number it gets as a parameter, partially apply the `subtract` function like so: `(subtract 4)`.
 
-What happens if we try to just do `multThree 3 4` in GHCi instead of binding it to a name with a `let` or passing it to another function?
+What happens if we try to just do `multThree 3 4` in GHCi instead of binding it to a name or passing it to another function?
 
 ```{.haskell:hs}
 ghci> multThree 3 4
@@ -207,7 +207,7 @@ zipWith' f (x:xs) (y:ys) = f x y : zipWith' f xs ys
 Look at the type declaration.
 The first parameter is a function that takes two things and produces a third thing.
 They don't have to be of the same type, but they can.
-The second and third parameter are lists.
+The second and third parameters are lists.
 The result is also a list.
 The first has to be a list of `a`'s, because the joining function takes `a`'s as its first argument.
 The second has to be a list of `b`'s, because the second parameter of the joining function is of type `b`.
@@ -865,7 +865,7 @@ ghci> map ($ 3) [(4+), (10*), (^2), sqrt]
 
 ## Function composition {#composition}
 
-In mathematics, function composition is defined like this: ![ (f . g)(x) = f(g(x))](assets/images/higher-order-functions/composition.png), meaning that composing two functions produces a new function that, when called with a parameter, say, *x* is the equivalent of calling *g* with the parameter *x* and then calling the *f* with that result.
+In mathematics, function composition is defined like this: ![ (f . g)(x) = f(g(x))](assets/images/higher-order-functions/composition.png), meaning that composing two functions produces a new function that, when called with a parameter, let's say *x*, is the equivalent of calling *g* with the parameter *x* and then calling the *f* with that result.
 
 In Haskell, function composition is pretty much the same thing.
 We do function composition with the `.` function, which is defined like so:

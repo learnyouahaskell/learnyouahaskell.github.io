@@ -928,7 +928,7 @@ ghci> runState stackManip [5,8,2,1]
 (5,[8,2,1])
 ```
 
-We didn't have to bind the second `pop` to `a` because we didn't use that `a` at all.
+We didn't have to bind the first `pop` to `a` because we didn't use that `a` at all.
 So we could have written it like this:
 
 ```{.haskell:hs}
@@ -1089,14 +1089,13 @@ Left "out of cheese error" :: Either [Char] b
 
 This is pretty much just an enhanced `Maybe`, so it makes sense for it to be a monad, because it can also be viewed as a value with an added context of possible failure, only now there's a value attached when there's an error as well.
 
-Its `Monad` instance is similar to that of `Maybe` and it can be found in `Control.Monad.Error`:
+Its `Monad` instance is similar to that of `Maybe`:
 
 ```{.haskell:hs}
-instance (Error e) => Monad (Either e) where
+instance Monad (Either e) where
     return x = Right x
     Right x >>= f = f x
     Left err >>= f = Left err
-    fail msg = Left (strMsg msg)
 ```
 
 `return`, as always, takes a value and puts it in a default minimal context.
@@ -1107,21 +1106,7 @@ The `>>=` examines two possible cases: a `Left` and a `Right`.
 In the case of a `Right`, the function `f` is applied to the value inside it, similar to how in the case of a `Just`, the function is just applied to its contents.
 In the case of an error, the `Left` value is kept, along with its contents, which describe the failure.
 
-The `Monad` instance for `Either e` makes an additional requirement, and that is that the type of the value contained in a `Left`, the one that's indexed by the `e` type parameter, has to be an instance of the `Error` type class.
-The `Error` type class is for types whose values can act like error messages.
-It defines the `strMsg` function, which takes an error in the form of a string and returns such a value.
-A good example of an `Error` instance is, well, the `String` type!
-In the case of `String`, the `strMsg` function just returns the string that it got:
-
-```{.haskell:hs}
-ghci> :t strMsg
-strMsg :: (Error a) => String -> a
-ghci> strMsg "boom!" :: String
-"boom!"
-```
-
-But since we usually use `String` to describe the error when using `Either`, we don't have to worry about this too much.
-When a pattern match fails in `do` notation, a `Left` value is used to signify this failure.
+Note that unlike `Maybe`, pattern match failures in `do` notation will result in a runtime exception, not a `Left` value.
 
 Anyway, here are a few examples of usage:
 
@@ -1135,33 +1120,9 @@ Left "no way!"
 When we use `>>=` to feed a `Left` value to a function, the function is ignored and an identical `Left` value is returned.
 When we feed a `Right` value to a function, the function gets applied to what's on the inside, but in this case that function produced a `Left` value anyway!
 
-When we try to feed a `Right` value to a function that also succeeds, we're tripped up by a peculiar type error!
-Hmmm.
-
-```{.haskell:hs}
-ghci> Right 3 >>= \x -> return (x + 100)
-
-<interactive>:1:0:
-    Ambiguous type variable `a' in the constraints:
-      `Error a' arising from a use of `it' at <interactive>:1:0-33
-      `Show a' arising from a use of `print' at <interactive>:1:0-33
-    Probable fix: add a type signature that fixes these type variable(s)
-```
-
-Haskell says that it doesn't know which type to choose for the `e` part of our `Either e a` typed value, even though we're just printing the `Right` part.
-This is due to the `Error e` constraint on the `Monad` instance.
-So if you get type errors like this one when using `Either` as a monad, just add an explicit type signature:
-
-```{.haskell:hs}
-ghci> Right 3 >>= \x -> return (x + 100) :: Either String Int
-Right 103
-```
-
-Alright, now it works!
-
-Other than this little hangup, using this monad is very similar to using `Maybe` as a monad.
+Using this monad is very similar to using `Maybe` as a monad.
 In the previous chapter, we used the monadic aspects of `Maybe` to simulate birds landing on the balancing pole of a tightrope walker.
-As an exercise, you can rewrite that with the error monad so that when the tightrope walker slips and falls, we remember how many birds were on each side of the pole when he fell.
+As an exercise, you can rewrite that with `Either` so that when the tightrope walker slips and falls, we remember how many birds were on each side of the pole when he fell.
 
 ## Some useful monadic functions {#useful-monadic-functions}
 
@@ -1738,7 +1699,7 @@ Just 401
 
 In this example we first composed two normal functions, applied the resulting function to `4` and then we composed two monadic functions and fed `Just 4` to the resulting function with `>>=`.
 
-If we have a bunch of functions in a list, we can compose them one all into one big function by just using `id` as the starting accumulator and the `.` function as the binary function.
+If we have a bunch of functions in a list, we can compose them all into one big function by just using `id` as the starting accumulator and the `.` function as the binary function.
 Here's an example:
 
 ```{.haskell:hs}
@@ -1748,7 +1709,7 @@ ghci> f 1
 ```
 
 The function `f` takes a number and then adds `1` to it, multiplies the result by `100` and then adds `1` to that.
-Anyway, we can compose monadic functions in the same way, only instead normal composition we use `<=<` and instead of `id` we use `return`.
+Anyway, we can compose monadic functions in the same way, only instead of normal composition we use `<=<` and instead of `id` we use `return`.
 We don't have to use a `foldM` over a `foldr` or anything because the `<=<` function makes sure that composition happens in a monadic fashion.
 
 When we were getting to know the list monad in the [previous chapter](a-fistful-of-monads.html#the-list-monad), we used it to figure out if a knight can go from one position on a chessboard to another in exactly three moves.
@@ -1795,7 +1756,7 @@ canReachIn x start end = end `elem` inMany x start
 
 In this section, we're going to look at an example of how a type gets made, identified as a monad and then given the appropriate `Monad` instance.
 We don't usually set out to make a monad with the sole purpose of making a monad.
-Instead, we usually make a type that whose purpose is to model an aspect of some problem and then later on if we see that the type represents a value with a context and can act like a monad, we give it a `Monad` instance.
+Instead, we usually make a type whose purpose is to model an aspect of some problem and then later on if we see that the type represents a value with a context and can act like a monad, we give it a `Monad` instance.
 
 As we've seen, lists are used to represent non-deterministic values.
 A list like `[3,5,9]` can be viewed as a single non-deterministic value that just can't decide what it's going to be.
@@ -1914,7 +1875,7 @@ thisSituation = Prob
 ```
 
 Notice that its type is `Prob (Prob Char)`.
-So now that we've figure out how to flatten a nested probability list, all we have to do is write the code for this and then we can write `>>=` simply as `join (fmap f m)` and we have ourselves a monad!
+So now that we've figured out how to flatten a nested probability list, all we have to do is write the code for this and then we can write `>>=` simply as `join (fmap f m)` and we have ourselves a monad!
 So here's `flatten`, which we'll use because the name `join` is already taken:
 
 ```{.haskell:hs}
