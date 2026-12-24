@@ -196,7 +196,7 @@ What's the type signature of the `==` function?
 
 ```{.haskell: .ghci}
 ghci> :t (==)
-(==) :: (Eq a) => a -> a -> Bool
+(==) :: Eq a => a -> a -> Bool
 ```
 
 ::: {.hintbox}
@@ -242,7 +242,7 @@ True
 
 ```{.haskell: .ghci}
 ghci> :t (>)
-(>) :: (Ord a) => a -> a -> Bool
+(>) :: Ord a => a -> a -> Bool
 ```
 
 All the types we covered so far except for functions are part of `Ord`.
@@ -325,7 +325,7 @@ Let's take a look at the type signature of `read`.
 
 ```{.haskell: .ghci}
 ghci> :t read
-read :: (Read a) => String -> a
+read :: Read a => String -> a
 ```
 
 See?
@@ -444,7 +444,7 @@ Let's examine the type of a number.
 
 ```{.haskell: .ghci}
 ghci> :t 20
-20 :: (Num t) => t
+20 :: Num a => a
 ```
 
 It appears that whole numbers are also polymorphic constants.
@@ -466,7 +466,7 @@ If we examine the type of `*`, we'll see that it accepts all numbers.
 
 ```{.haskell: .ghci}
 ghci> :t (*)
-(*) :: (Num a) => a -> a -> a
+(*) :: Num a => a -> a -> a
 ```
 
 It takes two numbers of the same type and returns a number of that type.
