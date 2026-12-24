@@ -79,6 +79,8 @@ $endif$
     <script type="text/javascript">
     dp.SyntaxHighlighter.ClipboardSwf = '/sh/Scripts/clipboard.swf';
     dp.SyntaxHighlighter.HighlightAll('code', false, false, false, 1, false);
+    // Keep browser translators from translating code
+    document.querySelectorAll('.dp-highlighter, code').forEach(function (el) { el.setAttribute('translate', 'no'); });
     </script>
 </div>
 <script type="text/javascript">
