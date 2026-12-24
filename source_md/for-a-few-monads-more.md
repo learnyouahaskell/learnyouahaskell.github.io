@@ -141,7 +141,7 @@ Watch:
 ghci> [1,2,3] <> [4,5,6]
 [1,2,3,4,5,6]
 ghci> B.pack [99,104,105] <> B.pack [104,117,97,104,117,97]
-Chunk "chi" (Chunk "huahua" Empty)
+"chihuahua"
 ```
 
 Cool!
@@ -553,13 +553,13 @@ Now we can increase the efficiency of our `gcdReverse` function by making it use
 ```{.haskell:hs}
 import Control.Monad.Writer
 
-gcd' :: Int -> Int -> Writer (DiffList String) Int
-gcd' a b
+gcdReverse :: Int -> Int -> Writer (DiffList String) Int
+gcdReverse a b
     | b == 0 = do
         tell (toDiffList ["Finished with " ++ show a])
         return a
     | otherwise = do
-        result <- gcd' b (a `mod` b)
+        result <- gcdReverse b (a `mod` b)
         tell (toDiffList [show a ++ " mod " ++ show b ++ " = " ++ show (a `mod` b)])
         return result
 ```
@@ -1064,7 +1064,7 @@ Let's give this a go:
 
 ```{.haskell:hs}
 ghci> runState threeCoins (mkStdGen 33)
-((True,False,True),680029187 2103410263)
+((True,False,True),StdGen {unStdGen = SMGen 17473681083660280586 3174492301114349737})
 ```
 
 Nice.
