@@ -1987,8 +1987,8 @@ By now, we should have a pretty good grasp on monads and what they're about.
 
 ::: {.hintbox}
 **Note:** in real programs, you don't have to define `Writer` and `State` yourself.
-They're in the `Control.Monad.Writer` and `Control.Monad.State` modules, along with `tell`, `get` and `put`.
-These modules are part of the `mtl` package, which comes with GHC.
+They're in the `Control.Monad.Trans.Writer` and `Control.Monad.Trans.State` modules, along with `tell`, `get` and `put`.
+These modules are part of the `transformers` package, which comes with GHC.
 The types there are a bit more involved than ours and they don't have the `Writer` and `State` value constructors.
 Use the functions `writer` and `state` instead, so `state random` and not `State random`.
 :::
