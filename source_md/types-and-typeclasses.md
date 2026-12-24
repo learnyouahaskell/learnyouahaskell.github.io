@@ -149,9 +149,10 @@ Note that the empty tuple `()`{.label .type} is also a type which can only have 
 What do you think is the type of the `head` function?
 Because `head` takes a list of any type and returns the first element, so what could it be?
 Let's check!
+The `+d` tells GHCi to show a simpler version of the type.
 
 ```{.haskell: .ghci}
-ghci> :t head
+ghci> :t +d head
 head :: [a] -> a
 ```
 
