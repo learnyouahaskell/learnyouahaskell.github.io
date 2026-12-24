@@ -33,7 +33,7 @@ ghci> :t 'a'
 ghci> :t True
 True :: Bool
 ghci> :t "HELLO!"
-"HELLO!" :: [Char]
+"HELLO!" :: String
 ghci> :t (True, 'a')
 (True, 'a') :: (Bool, Char)
 ghci> :t 4 == 5
@@ -49,7 +49,8 @@ It's not hard to conclude that it stands for *character*.
 `True` is of a `Bool` type.
 That makes sense.
 But what's this?
-Examining the type of `"HELLO!"` yields a `[Char]`.
+Examining the type of `"HELLO!"` yields a `String`.
+That's just another name for `[Char]`.
 The square brackets denote a list.
 So we read that as it being *a list of characters*.
 Unlike lists, each tuple length has its own type.
