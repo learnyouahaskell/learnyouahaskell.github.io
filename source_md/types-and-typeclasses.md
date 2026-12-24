@@ -387,7 +387,7 @@ oops.hs:2:8: error: [GHC-39999]
     • In the expression: read "4"
       In an equation for ‘four’: four = read "4"
   |
-4 | four = read "4"
+2 | four = read "4"
   |        ^^^^
 ```
 
