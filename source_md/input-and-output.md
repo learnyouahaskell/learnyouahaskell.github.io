@@ -1550,6 +1550,14 @@ If we try to translate the type declaration of `random` to English, we get somet
 Why does it also return a new generator as well as a random value?
 Well, we'll see in a moment.
 
+::: {.hintbox}
+**Note:** `System.Random` is part of the `random` package, which doesn't come with GHC.
+If you used GHCup, you also have `cabal`, which can get the package for you.
+Make a new folder for this section and type `cabal install --lib random --package-env .` in it.
+From then on, `ghci` and `runhaskell` will find `System.Random` when you run them in that folder.
+Go back to your usual folder after this section, because modules like `Data.ByteString` can't be found in this one.
+:::
+
 To use our `random` function, we have to get our hands on one of those random generators.
 The `System.Random` module exports a cool type, namely `StdGen`{.label .type} that is an instance of the `RandomGen` typeclass.
 We can either make a `StdGen` manually or we can tell the system to give us one based on a multitude of sort of random stuff.
