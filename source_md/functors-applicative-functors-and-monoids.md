@@ -1972,7 +1972,7 @@ Much like `Functor` is for things that can be mapped over, `Foldable` is for thi
 It can be found in `Data.Foldable` and because it exports functions whose names clash with the ones from the `Prelude`, it's best imported qualified (and served with basil):
 
 ```{.haskell:hs}
-import qualified Foldable as F
+import qualified Data.Foldable as F
 ```
 
 To save ourselves precious keystrokes, we've chosen to import it qualified as `F`.
