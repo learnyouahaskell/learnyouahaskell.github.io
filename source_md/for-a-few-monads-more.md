@@ -15,11 +15,8 @@ In this chapter, we're going to learn about a few other monads.
 We'll see how they can make our programs clearer by letting us treat all sorts of values as monadic ones.
 Exploring a few monads more will also solidify our intuition for monads.
 
-The monads that we'll be exploring are all part of the `mtl` package.
-A Haskell package is a collection of modules.
-The `mtl` package comes with the Haskell Platform, so you probably already have it.
-To check if you do, type `ghc-pkg list` in the command-line.
-This will show which Haskell packages you have installed and one of them should be `mtl`, followed by a version number.
+We'll define these monads ourselves, so that we can see how they work.
+There are also ready-made versions of them, which we'll get to at the end of the chapter.
 
 ## Writer? I hardly know her! {#writer}
 
@@ -213,7 +210,7 @@ And if we use `applyLog` to feed that to `addDrink`, we get another beer and the
 ### The Writer type 
 
 Now that we've seen that a value with an attached monoid acts like a monadic value, let's examine the `Monad` instance for types of such values.
-The `Control.Monad.Writer` module exports the `Writer w a` type along with its `Monad` instance and some useful functions for dealing with values of this type.
+We'll call this type `Writer w a`.
 
 First, let's examine the type itself.
 To attach a monoid to a value, we just need to put them together in a tuple.
@@ -227,7 +224,19 @@ newtype Writer w a = Writer { runWriter :: (a, w) }
 It's wrapped in a `newtype` so that it can be made an instance of `Monad` and that its type is separate from a normal tuple.
 The `a` type parameter represents the type of the value and the `w` type parameter the type of the attached monoid value.
 
-Its `Monad` instance is defined like so:
+Every monad has to be a functor and an applicative functor as well, so let's take care of those two instances first:
+
+```{.haskell:hs}
+instance Functor (Writer w) where
+    fmap f (Writer (x,v)) = Writer (f x, v)
+
+instance (Monoid w) => Applicative (Writer w) where
+    pure x = Writer (x, mempty)
+    (Writer (f,v)) <*> (Writer (x,v')) = Writer (f x, v <> v')
+```
+
+`fmap` only changes the value and leaves the monoid value alone, whereas `<*>` also combines the two monoid values.
+The `Monad` instance is defined like so:
 
 ```{.haskell:hs}
 instance (Monoid w) => Monad (Writer w) where
@@ -267,7 +276,7 @@ For `String`, the monoid value is the empty string.
 With `Sum`, it's `0`, because if we add 0 to something, that something stays the same.
 For `Product`, the identity is `1`.
 
-The `Writer` instance doesn't feature an implementation for `fail`, so if a pattern match fails in `do` notation, `error` is called.
+We didn't make `Writer` an instance of `MonadFail`, so we can't use patterns that might fail when we bind `Writer` values in `do` notation.
 
 ### Using do notation with Writer 
 
@@ -278,8 +287,6 @@ In this case, all the monoid values that come attached get `<>`ed and so are ref
 Here's a simple example of using `do` notation with `Writer` to multiply two numbers:
 
 ```{.haskell:hs}
-import Control.Monad.Writer
-
 logNumber :: Int -> Writer [String] Int
 logNumber x = Writer (x, ["Got number: " ++ show x])
 
@@ -303,8 +310,14 @@ ghci> runWriter multWithLog
 ```
 
 Sometimes we just want some monoid value to be included at some particular point.
-For this, the `tell` function is useful.
-It's part of the `MonadWriter` type class and in the case of `Writer` it takes a monoid value, like `["This is going on"]` and creates a `Writer` value that presents the dummy value `()` as its result but has our desired monoid value attached.
+For this, let's make a function called `tell`.
+It takes a monoid value, like `["This is going on"]` and creates a `Writer` value that presents the dummy value `()` as its result but has our desired monoid value attached:
+
+```{.haskell:hs}
+tell :: w -> Writer w ()
+tell w = Writer ((), w)
+```
+
 When we have a monadic value that has `()` as its result, we don't bind it to a variable.
 Here's `multWithLog` but with some extra reporting included:
 
@@ -373,8 +386,6 @@ All that's left now is to equip our function with log values.
 Here's the code:
 
 ```{.haskell:hs}
-import Control.Monad.Writer
-
 gcd' :: Int -> Int -> Writer [String] Int
 gcd' a b
     | b == 0 = do
@@ -453,8 +464,6 @@ The following function works like `gcd'`, only it logs stuff in reverse.
 First it produces the log for the rest of the procedure and then adds the current step to the end of the log.
 
 ```{.haskell:hs}
-import Control.Monad.Writer
-
 gcdReverse :: Int -> Int -> Writer [String] Int
 gcdReverse a b
     | b == 0 = do
@@ -551,8 +560,6 @@ Tip-top!
 Now we can increase the efficiency of our `gcdReverse` function by making it use difference lists instead of normal lists:
 
 ```{.haskell:hs}
-import Control.Monad.Writer
-
 gcdReverse :: Int -> Int -> Writer (DiffList String) Int
 gcdReverse a b
     | b == 0 = do
@@ -853,8 +860,7 @@ With it, we will be able to take stateful computations like these and use them w
 
 ### The State monad 
 
-The `Control.Monad.State` module provides a `newtype` that wraps stateful computations.
-Here's its definition:
+Just like with `Writer`, we start with a `newtype`, this time one that wraps stateful computations:
 
 ```{.haskell:hs}
 newtype State s a = State { runState :: s -> (a,s) }
@@ -862,7 +868,22 @@ newtype State s a = State { runState :: s -> (a,s) }
 
 A `State s a` is a stateful computation that manipulates a state of type `s` and has a result of type `a`.
 
-Now that we've seen what stateful computations are about and how they can even be thought of as values with contexts, let's check out their `Monad` instance:
+Now that we've seen what stateful computations are about and how they can even be thought of as values with contexts, let's make them a monad.
+Again, the `Functor` and `Applicative` instances come first:
+
+```{.haskell:hs}
+instance Functor (State s) where
+    fmap f (State h) = State $ \s -> let (a, newState) = h s
+                                     in  (f a, newState)
+
+instance Applicative (State s) where
+    pure x = State $ \s -> (x,s)
+    (State h) <*> (State g) = State $ \s -> let (f, newState) = h s
+                                                (a, newerState) = g newState
+                                            in  (f a, newerState)
+```
+
+And here's the `Monad` instance:
 
 ```{.haskell:hs}
 instance Monad (State s) where
@@ -898,8 +919,6 @@ Because `pop` and `push` are already stateful computations, it's easy to wrap th
 Watch:
 
 ```{.haskell:hs}
-import Control.Monad.State
-
 pop :: State Stack Int
 pop = State $ \(x:xs) -> (x,xs)
 
@@ -911,8 +930,6 @@ push a = State $ \xs -> ((),a:xs)
 Now we can rewrite our previous example of pushing `3` onto the stack and then popping two numbers off like this:
 
 ```{.haskell:hs}
-import Control.Monad.State
-
 stackManip :: State Stack Int
 stackManip = do
     push 3
@@ -977,8 +994,8 @@ moreStack = do
 If the result of `stackManip` on the current stack is `100`, we run `stackStuff`, otherwise we do nothing.
 `return ()` just keeps the state as it is and does nothing.
 
-The `Control.Monad.State` module provides a type class that's called `MonadState` and it features two pretty useful functions, namely `get` and `put`.
-For `State`, the `get` function is implemented like this:
+Two more functions are pretty useful for stateful computations, namely `get` and `put`.
+The `get` function is implemented like this:
 
 ```{.haskell:hs}
 get = State $ \s -> (s,s)
@@ -1038,7 +1055,6 @@ We can see that it's a stateful computation, so we can wrap it in the `State` `n
 
 ```{.haskell:hs}
 import System.Random
-import Control.Monad.State
 
 randomSt :: (RandomGen g, Random a) => State g a
 randomSt = State random
@@ -1048,7 +1064,6 @@ So now if we want to throw three coins (`True` is tails, `False` is heads) we ju
 
 ```{.haskell:hs}
 import System.Random
-import Control.Monad.State
 
 threeCoins :: State StdGen (Bool,Bool,Bool)
 threeCoins = do
@@ -1162,6 +1177,10 @@ If the `Functor` and `Monad` instances for a type obey the functor and monad law
 This is kind of like `pure` and `return` do the same thing, only one has an `Applicative` class constraint whereas the other has a `Monad` one.
 Let's try `liftM` out:
 
+```{.haskell:hs .hidden}
+import Control.Monad
+```
+
 ```{.haskell:hs}
 ghci> liftM (*3) (Just 8)
 Just 24
@@ -1268,7 +1287,7 @@ liftA2 f x y = f <$> x <*> y
 The `liftM2` function does the same thing, only it has a `Monad` constraint.
 There also exist `liftM3` and `liftM4` and `liftM5`.
 
-We saw how monads are stronger than applicatives and functors and how even though all monads are functors and applicative functors, they don't necessarily have `Functor` and `Applicative` instances, so we examined the monadic equivalents of the functions that functors and applicative functors use.
+We saw how monads are stronger than applicatives and functors and we examined the monadic equivalents of the functions that functors and applicative functors use.
 
 ### The join function 
 
@@ -1887,18 +1906,27 @@ flatten (Prob xs) = Prob $ concat $ map multAll xs
 The function `multAll` takes a tuple of probability list and a probability `p` that comes with it and then multiplies every inner probability with `p`, returning a list of pairs of items and probabilities.
 We map `multAll` over each pair in our nested probability list and then we just flatten the resulting nested list.
 
-Now we have all that we need, we can write a `Monad` instance!
+Now we have all that we need, we can write a `Monad` instance, along with the `Applicative` instance that it needs!
 
 ```{.haskell:hs}
+import Control.Monad
+
+instance Applicative Prob where
+    pure x = Prob [(x,1%1)]
+    (<*>) = ap
+
 instance Monad Prob where
     return x = Prob [(x,1%1)]
     m >>= f = flatten (fmap f m)
+
+instance MonadFail Prob where
     fail _ = Prob []
 ```
 
 ![ride em cowboy](assets/images/for-a-few-monads-more/ride.png){.right width=177 height=406}
 
-Because we already did all the hard work, the instance is very simple.
+Because we already did all the hard work, the instances are very simple.
+For `Applicative`, we just said that `<*>` is `ap`, like we mentioned earlier.
 We also defined the `fail` function, which is the same as it is for lists, so if there's a pattern match failure in a `do` expression, a failure occurs within the context of a probability list.
 
 It's also important to check if the monad laws hold for the monad that we just made.
@@ -1955,4 +1983,12 @@ That's not a big problem, since writing a function to put all the same outcomes 
 In this section, we went from having a question (what if lists also carried information about probability?) to making a type, recognizing a monad and finally making an instance and doing something with it.
 I think that's quite fetching!
 By now, we should have a pretty good grasp on monads and what they're about.
+
+::: {.hintbox}
+**Note:** in real programs, you don't have to define `Writer` and `State` yourself.
+They're in the `Control.Monad.Writer` and `Control.Monad.State` modules, along with `tell`, `get` and `put`.
+These modules are part of the `mtl` package, which comes with GHC.
+The types there are a bit more involved than ours and they don't have the `Writer` and `State` value constructors.
+Use the functions `writer` and `state` instead, so `state random` and not `State random`.
+:::
 
