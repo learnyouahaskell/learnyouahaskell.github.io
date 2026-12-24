@@ -1092,11 +1092,11 @@ phoneBookToMap xs = Map.fromListWith (\number1 number2 -> number1 ++ ", " ++ num
 
 ```{.haskell:hs}
 ghci> Map.lookup "isabella" $ phoneBookToMap phoneBook
-"827-9162, 943-2929, 493-2928"
+Just "827-9162, 943-2929, 493-2928"
 ghci> Map.lookup "roald" $ phoneBookToMap phoneBook
-"939-8282"
+Just "939-8282"
 ghci> Map.lookup "amelia" $ phoneBookToMap phoneBook
-"342-2492, 555-2938"
+Just "342-2492, 555-2938"
 ```
 
 If a duplicate key is found, the function we pass is used to combine the values of those keys into some other value.
@@ -1109,7 +1109,7 @@ phoneBookToMap xs = Map.fromListWith (++) $ map (\(k,v) -> (k,[v])) xs
 
 ```{.haskell:ghci}
 ghci> Map.lookup "isabella" $ phoneBookToMap phoneBook
-["827-9162","943-2929","493-2928"]
+Just ["827-9162","943-2929","493-2928"]
 ```
 
 Pretty neat!

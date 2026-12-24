@@ -486,7 +486,7 @@ Remember when we did the if statement and it was explained that an if else state
 
 ```{.haskell:ghci}
 ghci> [if 5 > 3 then "Woo" else "Boo", if 'a' > 'b' then "Foo" else "Bar"]
-["Woo", "Bar"]
+["Woo","Bar"]
 ghci> 4 * (if 10 > 5 then 10 else 0) + 2
 42
 ```
