@@ -276,7 +276,8 @@ For `String`, the monoid value is the empty string.
 With `Sum`, it's `0`, because if we add 0 to something, that something stays the same.
 For `Product`, the identity is `1`.
 
-We didn't make `Writer` an instance of `MonadFail`, so we can't use patterns that might fail when we bind `Writer` values in `do` notation.
+Remember [`MonadFail`](a-fistful-of-monads.html#do-notation)?
+We didn't make `Writer` an instance of it, so a pattern that might fail, like `(x:xs)`, won't compile when we bind a `Writer` value to it in `do` notation.
 
 ### Using do notation with Writer 
 
@@ -1121,7 +1122,7 @@ The `>>=` examines two possible cases: a `Left` and a `Right`.
 In the case of a `Right`, the function `f` is applied to the value inside it, similar to how in the case of a `Just`, the function is just applied to its contents.
 In the case of an error, the `Left` value is kept, along with its contents, which describe the failure.
 
-Note that unlike `Maybe`, pattern match failures in `do` notation will result in a runtime exception, not a `Left` value.
+Note that unlike `Maybe`, `Either e` isn't an instance of `MonadFail`, so patterns that might fail won't compile in `do` notation.
 
 Anyway, here are a few examples of usage:
 
