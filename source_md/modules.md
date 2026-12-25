@@ -713,6 +713,7 @@ For instance, let's say we're making a program that takes a username consisting 
 We can use the `Data.List` function `all` in combination with the `Data.Char` predicates to determine if the username is alright.
 
 ```{.haskell:ghci}
+ghci> :m + Data.Char
 ghci> all isAlphaNum "bobby283"
 True
 ghci> all isAlphaNum "eddy the fish!"

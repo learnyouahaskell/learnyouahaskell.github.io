@@ -135,6 +135,7 @@ And for both lists and bytestrings, `<>` is for appending.
 Watch:
 
 ```{.haskell:hs}
+ghci> import qualified Data.ByteString.Lazy as B
 ghci> [1,2,3] <> [4,5,6]
 [1,2,3,4,5,6]
 ghci> B.pack [99,104,105] <> B.pack [104,117,97,104,117,97]
@@ -753,6 +754,8 @@ If we wanted to generate several random numbers, we always had to use the random
 When making a function that takes a `StdGen` and tosses a coin three times based on that generator, we had to do this:
 
 ```{.haskell:hs}
+import System.Random
+
 threeCoins :: StdGen -> (Bool, Bool, Bool)
 threeCoins gen =
     let (firstCoin, newGen) = random gen
@@ -1799,6 +1802,7 @@ The numerator and the denominator are separated by a `%`.
 Here are a few examples:
 
 ```{.haskell:hs}
+ghci> :m + Data.Ratio
 ghci> 1%4
 1 % 4
 ghci> 1%2 + 1%2

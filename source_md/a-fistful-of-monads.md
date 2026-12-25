@@ -107,6 +107,7 @@ However, applicatives also have the function wrapped.
 It makes sense because if you're missing either the function or the thing you're applying it to, you can't make something up out of thin air, so you have to propagate the failure:
 
 ```{.haskell:hs}
+ghci> :m + Data.Char
 ghci> Just (+3) <*> Just 3
 Just 6
 ghci> Nothing <*> Just "greed"
@@ -970,6 +971,8 @@ For lists, `empty` represents a non-deterministic computation that has no result
 The `guard` function is defined like this:
 
 ```{.haskell:hs}
+import Control.Applicative
+
 guard :: (Alternative f) => Bool -> f ()
 guard True = pure ()
 guard False = empty
