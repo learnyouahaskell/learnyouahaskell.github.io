@@ -4,7 +4,23 @@ version:            0.1.0.0
 license:            BSD-3-Clause
 author:             LYAH Community
 build-type:         Simple
-tested-with:        GHC ==9.10.3
+tested-with:        GHC ==9.12.4
+
+-- Checks the GHCi sessions in the book
+library
+  hs-source-dirs:   src
+  exposed-modules:  Lyah.Block
+                  , Lyah.Check
+                  , Lyah.Ghci
+                  , Lyah.Markup
+  build-depends:    base >= 4 && < 5
+                  , filepath
+                  , pandoc-types
+                  , process
+                  , temporary
+                  , text
+  ghc-options:      -Wall -Werror
+  default-language: Haskell2010
 
 executable site
   main-is:          site.hs
@@ -16,5 +32,19 @@ executable site
                   , containers
                   , text
                   , directory
+                  , lyah-site
+  ghc-options:      -threaded -Wall -Werror
+  default-language: Haskell2010
+
+test-suite test
+  type:             exitcode-stdio-1.0
+  hs-source-dirs:   tests
+  main-is:          Main.hs
+  build-depends:    base >= 4 && < 5
+                  , lyah-site
+                  , pandoc-types
+                  , tasty
+                  , tasty-hunit
+                  , text
   ghc-options:      -threaded -Wall -Werror
   default-language: Haskell2010

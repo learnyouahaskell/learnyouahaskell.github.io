@@ -103,6 +103,34 @@ Alternatively, you can use the `Makefile`:
 make nix-site
 ```
 
+### Checking the GHCi sessions
+
+The site generator can run the GHCi sessions in the book and compare them with what GHCi really prints:
+
+```bash
+# Check the whole book
+cabal run site -- check-ghci
+
+# Check one chapter
+cabal run site -- check-ghci source_md/recursion.md
+```
+
+This prints every mismatch and then the number of failing listings, which are code blocks with at least one mismatch.
+Our CI reports this number for every PR. It doesn't fail yet, because the book still has listings to fix.
+
+With Nix, use `make nix-check-ghci`.
+Without it, you need `ghci` on your `PATH`, and the `random` package for the chapters that use `System.Random`.
+The outputs in the book come from GHC 9.12, so other versions may report a few differences.
+
+Each chapter runs from top to bottom in one GHCi session, so later examples can use earlier definitions.
+Definitions are compiled the way GHC compiles a file, and commands run as they would at the GHCi prompt.
+Differences in whitespace are ignored, and so are the backtraces that GHC prints after exceptions.
+You can control how a code block runs by adding a class to it, for example ```` ```{.haskell:hs .no-eval} ````:
+
+- `.no-eval`: don't run this block. Use it for incomplete code, for sessions that need typed input, and for outputs that change from run to run.
+- `.hidden`: run this block, but don't show it on the site. Use it for imports and definitions that readers don't need to see.
+- `.fresh`: start a new GHCi session first. Use it when earlier definitions get in the way, for example after redefining `Maybe`.
+
 ### Build results
 
 No matter how you build the site, it will end up in the `_site/` directory.
