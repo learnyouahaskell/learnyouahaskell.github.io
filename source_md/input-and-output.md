@@ -1556,6 +1556,7 @@ If you used GHCup, you also have `cabal`, which can get the package for you.
 Make a new folder for this section and type `cabal install --lib random --package-env .` in it.
 From then on, `ghci` and `runhaskell` will find `System.Random` when you run them in that folder.
 Go back to your usual folder after this section, because modules like `Data.ByteString` can't be found in this one.
+If you want to use them together with `random`, mention their package in the same line, like this: `cabal install --lib random bytestring --package-env .`
 :::
 
 To use our `random` function, we have to get our hands on one of those random generators.
