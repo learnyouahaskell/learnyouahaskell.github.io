@@ -1,0 +1,24 @@
+name: Check GHCi sessions
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  check-ghci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v24
+
+      # Only reports the number for now, and fails only if the check itself breaks
+      - name: Count the failing listings
+        shell: bash
+        run: |
+          make nix-check-ghci | tee report.txt
+          tail -n 1 report.txt >> "$GITHUB_STEP_SUMMARY"
