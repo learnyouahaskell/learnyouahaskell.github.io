@@ -643,7 +643,7 @@ That I/O action will, when performed, print beautiful poetry to your terminal.
 `getLine` is an I/O action that reads a line from the terminal.
 These two are pretty straightforward and most programming languages have some functions or statements that are parallel to them.
 But now, let's meet `getContents`{.label .function}.
-`getContents` is an I/O action that reads everything from the standard input until it encounters an end-of-file character.
+`getContents` is an I/O action that reads everything from the standard input until it encounters end-of-file.
 Its type is `getContents :: IO String`.
 What's cool about `getContents` is that it does lazy I/O.
 When we do `foo <- getContents`, it doesn't read all of the input at once, store it in memory and then bind it to `foo`.
@@ -698,7 +698,7 @@ capslocker <stdin>: hGetLine: end of file
 ```
 
 As you can see, piping the output of one program (in our case that was *cat*) to the input of another (*capslocker*) is done with the `|` character.
-What we've done is pretty much equivalent to just running *capslocker*, typing our haiku at the terminal and then issuing an end-of-file character (that's usually done by pressing Ctrl-D).
+What we've done is pretty much equivalent to just running *capslocker*, typing our haiku at the terminal and then issuing an end-of-file (that's usually done by pressing Ctrl-D).
 It's like running *cat haiku.txt* and saying: “Wait, don't print this out to the terminal, tell it to *capslocker* instead!”.
 
 So what we're essentially doing with that use of `forever` is taking the input and transforming it into some output.
@@ -744,7 +744,7 @@ And finally when `putStr` happens, it says to the previous promise: *"Hey, I nee
 It doesn't have any lines yet, so it says to `contents`: *"Hey, how about actually getting a line from the terminal?"*.
 So that's when `getContents` actually reads from the terminal and gives a line to the code that asked it to produce something tangible.
 That code then maps `toUpper` over that line and gives it to `putStr`, which prints it.
-And then, `putStr` says: *"Hey, I need the next line, come on!"* and this repeats until there's no more input, which is signified by an end-of-file character.
+And then, `putStr` says: *"Hey, I need the next line, come on!"* and this repeats until there's no more input, which is signified by end-of-file.
 
 Let's make program that takes some input and prints out only those lines that are shorter than 10 characters.
 Observe:
@@ -863,7 +863,7 @@ not a palindrome
 Even though we made a program that transforms one big string of input into another, it acts like we made a program that does it line by line.
 That's because Haskell is lazy and it wants to print the first line of the result string, but it can't because it doesn't have the first line of the input yet.
 So as soon as we give it the first line of input, it prints the first line of the output.
-We get out of the program by issuing an end-of-file character.
+We get out of the program by issuing an end-of-file.
 
 We can also use this program by just piping a file into it.
 Let's say we have this file:

@@ -6,6 +6,11 @@ on:
       - '**'  # Build on all branches
   workflow_dispatch:
 
+# Run one build per branch at a time, so that an older deployment can't overwrite a newer one
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
