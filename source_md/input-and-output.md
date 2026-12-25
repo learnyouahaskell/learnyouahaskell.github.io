@@ -1930,7 +1930,7 @@ We'll mostly be using the lazy version.
 
 The function `pack`{.function .label} has the type signature `pack :: [Word8] -> ByteString`.
 What that means is that it takes a list of bytes of type `Word8` and returns a `ByteString`.
-You can think of it as taking a list, which is lazy, and making it less lazy, so that it's lazy only at 32 KiB intervals.
+You can think of it as taking a list, which is lazy, and making it less lazy, so that it's lazy only one chunk at a time.
 
 What's the deal with that `Word8` type?
 Well, it's like `Int`, only that it has a much smaller range, namely 0-255.
