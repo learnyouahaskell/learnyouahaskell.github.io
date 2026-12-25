@@ -1570,11 +1570,8 @@ Okay then, let's try using `random` and `mkStdGen` in tandem to get a (hardly ra
 The `random` function can return a value of any type that's part of the `Random` typeclass, so we'll inform Haskell what kind of type we want.
 Also let's not forget that it returns a random value and a random generator in a pair.
 
-```{.haskell:hs .hidden}
-import System.Random
-```
-
 ```{.haskell:hs}
+ghci> :m + System.Random
 ghci> random (mkStdGen 100) :: (Int, StdGen)
 (9216477508314497915,StdGen {unStdGen = SMGen 712633246999323047 2532601429470541125})
 ```
