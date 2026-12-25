@@ -31,8 +31,9 @@ import Text.Pandoc.Readers.Markdown (readMarkdown)
 import Text.Pandoc.Options (readerExtensions, Extension(Ext_implicit_figures), ReaderOptions)
 import Text.Pandoc.Extensions (disableExtension)
 import System.Directory (listDirectory)
-import Control.Monad (forM_)
+import Control.Monad (forM_, when)
 import System.Environment (getArgs)
+import System.Exit (exitFailure)
 import System.FilePath ((</>), replaceExtension, takeExtension, takeFileName)
 
 import Lyah.Check (checkFiles)
@@ -82,12 +83,13 @@ main = do
         _ -> buildSite
 
 -- `site check-ghci [FILES]`: compare the GHCi sessions in the chapters with what GHCi really prints.
--- Without FILES, check all chapters. The last line has the number of failing listings.
+-- Without FILES, check all chapters. Fails if any listing does, and the last line has their number.
 checkGhci :: [FilePath] -> IO ()
 checkGhci files = do
     chapters <- sort . filter ((== ".md") . takeExtension) <$> listDirectory sourceMdDir
     failing <- checkFiles (if null files then map (sourceMdDir </>) chapters else files)
     putStrLn $ "\nFailing listings: " ++ show failing
+    when (failing > 0) exitFailure
 
 buildSite :: IO ()
 buildSite = hakyll $ do
