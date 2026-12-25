@@ -116,7 +116,7 @@ cabal run site -- check-ghci source_md/recursion.md
 ```
 
 This prints every mismatch and then the number of failing listings, which are code blocks with at least one mismatch.
-Our CI reports this number for every PR. It doesn't fail yet, because the book still has listings to fix.
+If there are any, the command fails, and so does our CI.
 
 With Nix, use `make nix-check-ghci`.
 Without it, you need `ghci` on your `PATH`, and the `random` package for the chapters that use `System.Random`.
