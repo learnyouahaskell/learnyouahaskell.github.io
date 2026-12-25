@@ -901,6 +901,7 @@ Let's see.
 Oh, the `ZipList a` type doesn't have a `Show` instance, so we have to use the `getZipList`{.label .function} function to extract a raw list out of a zip list.
 
 ```{.haskell:hs}
+ghci> :m + Control.Applicative
 ghci> getZipList $ (+) <$> ZipList [1,2,3] <*> ZipList [100,100,100]
 [101,102,103]
 ghci> getZipList $ (+) <$> ZipList [1,2,3] <*> ZipList [100,100..]
@@ -1657,6 +1658,7 @@ So this means that `Product a` is an instance of `Monoid` for all `a`'s that are
 To use `Product a` as a monoid, we have to do some `newtype` wrapping and unwrapping:
 
 ```{.haskell:hs}
+ghci> :m + Data.Monoid
 ghci> getProduct $ Product 3 <> Product 9
 27
 ghci> getProduct $ Product 3 <> mempty
