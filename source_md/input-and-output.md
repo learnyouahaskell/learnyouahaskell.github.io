@@ -1550,6 +1550,15 @@ If we try to translate the type declaration of `random` to English, we get somet
 Why does it also return a new generator as well as a random value?
 Well, we'll see in a moment.
 
+::: {.hintbox}
+**Note:** `System.Random` is part of the `random` package, which doesn't come with GHC.
+If you used GHCup, you also have `cabal`, which can get the package for you.
+Make a new folder for this section and type `cabal install --lib random --package-env .` in it.
+From then on, `ghci` and `runhaskell` will find `System.Random` when you run them in that folder.
+Go back to your usual folder after this section, because modules like `Data.ByteString` can't be found in this one.
+If you want to use them together with `random`, mention their package in the same line, like this: `cabal install --lib random bytestring --package-env .`
+:::
+
 To use our `random` function, we have to get our hands on one of those random generators.
 The `System.Random` module exports a cool type, namely `StdGen`{.label .type} that is an instance of the `RandomGen` typeclass.
 We can either make a `StdGen` manually or we can tell the system to give us one based on a multitude of sort of random stuff.
@@ -1558,35 +1567,23 @@ To manually make a random generator, use the `mkStdGen`{.label .function} functi
 It has a type of `mkStdGen :: Int -> StdGen`.
 It takes an integer and based on that, gives us a random generator.
 Okay then, let's try using `random` and `mkStdGen` in tandem to get a (hardly random) number.
-
-```{.haskell:hs}
-ghci> random (mkStdGen 100)
-```
-
-```{.plain}
-<interactive>:1:0:
-    Ambiguous type variable `a' in the constraint:
-      `Random a' arising from a use of `random' at <interactive>:1:0-20
-    Probable fix: add a type signature that fixes these type variable(s)
-```
-
-What's this?
-Ah, right, the `random` function can return a value of any type that's part of the `Random` typeclass, so we have to inform Haskell what kind of type we want.
+The `random` function can return a value of any type that's part of the `Random` typeclass, so we'll inform Haskell what kind of type we want.
 Also let's not forget that it returns a random value and a random generator in a pair.
 
 ```{.haskell:hs}
+ghci> :m + System.Random
 ghci> random (mkStdGen 100) :: (Int, StdGen)
-(-1352021624,651872571 1655838864)
+(9216477508314497915,StdGen {unStdGen = SMGen 712633246999323047 2532601429470541125})
 ```
 
-Finally!
+There we go!
 A number that looks kind of random!
 The first component of the tuple is our number whereas the second component is a textual representation of our new random generator.
 What happens if we call `random` with the same random generator again?
 
 ```{.haskell:hs}
 ghci> random (mkStdGen 100) :: (Int, StdGen)
-(-1352021624,651872571 1655838864)
+(9216477508314497915,StdGen {unStdGen = SMGen 712633246999323047 2532601429470541125})
 ```
 
 Of course.
@@ -1595,7 +1592,7 @@ So let's try giving it a different random generator as a parameter.
 
 ```{.haskell:hs}
 ghci> random (mkStdGen 949494) :: (Int, StdGen)
-(539963926,466647808 1655838864)
+(-3721561930999131179,StdGen {unStdGen = SMGen 3529285061597105018 656261746462218851})
 ```
 
 Alright, cool, great, a different number.
@@ -1603,11 +1600,11 @@ We can use the type annotation to get different types back from that function.
 
 ```{.haskell:hs}
 ghci> random (mkStdGen 949488) :: (Float, StdGen)
-(0.8938442,1597344447 1655838864)
+(0.28144592,StdGen {unStdGen = SMGen 2179256218976226416 4388660484137712901})
 ghci> random (mkStdGen 949488) :: (Bool, StdGen)
-(False,1485632275 40692)
+(True,StdGen {unStdGen = SMGen 2179256218976226416 4388660484137712901})
 ghci> random (mkStdGen 949488) :: (Integer, StdGen)
-(1691547873,1597344447 1655838864)
+(-1991610726167140167,StdGen {unStdGen = SMGen 2179256218976226416 4388660484137712901})
 ```
 
 Let's make a function that simulates tossing a coin three times.
@@ -1634,13 +1631,13 @@ Had we called it with the same generator every time, all the coins would have ha
 
 ```{.haskell:hs}
 ghci> threeCoins (mkStdGen 21)
-(True,True,True)
+(True,False,False)
 ghci> threeCoins (mkStdGen 22)
-(True,False,True)
+(False,True,True)
 ghci> threeCoins (mkStdGen 943)
 (True,False,True)
 ghci> threeCoins (mkStdGen 944)
-(True,True,True)
+(False,False,False)
 ```
 
 Notice that we didn't have to do `random gen :: (Bool, StdGen)`.
@@ -1653,11 +1650,11 @@ Well, there's a function called `randoms`{.label .function} that takes a generat
 
 ```{.haskell:hs}
 ghci> take 5 $ randoms (mkStdGen 11) :: [Int]
-[-1807975507,545074951,-1015194702,-1622477312,-502893664]
+[-8691282579076269733,-6401397088113744335,-7708536135073118066,1428399377092000640,-6279174627358091186]
 ghci> take 5 $ randoms (mkStdGen 11) :: [Bool]
-[True,True,True,True,False]
+[True,True,False,False,False]
 ghci> take 5 $ randoms (mkStdGen 11) :: [Float]
-[7.904789e-2,0.62691015,0.26363158,0.12223756,0.38291094]
+[6.3991964e-2,0.3095299,0.95818657,0.636883,0.10283136]
 ```
 
 Why doesn't `randoms` return a new generator as well as a list?
@@ -1698,9 +1695,9 @@ It has a type of `randomR :: (RandomGen g, Random a) => (a, a) -> g -> (a, g)`, 
 
 ```{.haskell:hs}
 ghci> randomR (1,6) (mkStdGen 359353)
-(6,1494289578 40692)
+(4,StdGen {unStdGen = SMGen 10995245518073353784 11826319359189470311})
 ghci> randomR (1,6) (mkStdGen 35935335)
-(3,1250031057 40692)
+(5,StdGen {unStdGen = SMGen 16742454905583792488 1242096894807673913})
 ```
 
 There's also `randomRs`{.label .function}, which produces a stream of random values within our defined ranges.
@@ -1708,7 +1705,7 @@ Check this out:
 
 ```{.haskell:hs}
 ghci> take 10 $ randomRs ('a','z') (mkStdGen 3) :: [Char]
-"ndkxbvmomg"
+"zkjowfddqk"
 ```
 
 Nice, looks like a super secret password or something.
