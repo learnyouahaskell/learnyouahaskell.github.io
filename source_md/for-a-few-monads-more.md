@@ -1178,11 +1178,8 @@ If the `Functor` and `Monad` instances for a type obey the functor and monad law
 This is kind of like `pure` and `return` do the same thing, only one has an `Applicative` class constraint whereas the other has a `Monad` one.
 Let's try `liftM` out:
 
-```{.haskell:hs .hidden}
-import Control.Monad
-```
-
 ```{.haskell:hs}
+ghci> :m + Control.Monad
 ghci> liftM (*3) (Just 8)
 Just 24
 ghci> fmap (*3) (Just 8)
