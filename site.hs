@@ -19,7 +19,7 @@
 -}
 
 import Hakyll
-import Data.List (sortOn)
+import Data.List (sort, sortOn)
 import Data.Maybe (catMaybes, fromJust)
 import qualified Data.Map as M
 import qualified Data.Text as T
@@ -32,7 +32,11 @@ import Text.Pandoc.Options (readerExtensions, Extension(Ext_implicit_figures), R
 import Text.Pandoc.Extensions (disableExtension)
 import System.Directory (listDirectory)
 import Control.Monad (forM_)
-import System.FilePath ((</>), replaceExtension, takeFileName)
+import System.Environment (getArgs)
+import System.FilePath ((</>), replaceExtension, takeExtension, takeFileName)
+
+import Lyah.Check (checkFiles)
+import Lyah.Markup (stripMarkers)
 
 -- Paths
 sourceMdDir :: FilePath
@@ -71,7 +75,22 @@ stripSourceMdRoute :: Routes
 stripSourceMdRoute = customRoute (takeFileName . toFilePath) `composeRoutes` setExtension "html"
 
 main :: IO ()
-main = hakyll $ do
+main = do
+    args <- getArgs
+    case args of
+        "check-ghci" : files -> checkGhci files
+        _ -> buildSite
+
+-- `site check-ghci [FILES]`: compare the GHCi sessions in the chapters with what GHCi really prints.
+-- Without FILES, check all chapters. The last line has the number of failing listings.
+checkGhci :: [FilePath] -> IO ()
+checkGhci files = do
+    chapters <- sort . filter ((== ".md") . takeExtension) <$> listDirectory sourceMdDir
+    failing <- checkFiles (if null files then map (sourceMdDir </>) chapters else files)
+    putStrLn $ "\nFailing listings: " ++ show failing
+
+buildSite :: IO ()
+buildSite = hakyll $ do
     -- Copy static assets to the destination
     match (fromGlob $ staticDir </> "**") $ do
         route $ gsubRoute (staticDir ++ "/") (const "")
@@ -185,9 +204,9 @@ chapterCtx mprev mnext =
             constField (prefix ++ "_filename") (replaceExtension chapterFile ".html") <>
             constField (prefix ++ "_title") chapterTitle) mchapter
 
--- Custom pandoc compiler that uses our custom reader options
+-- Custom pandoc compiler that uses our custom reader options and drops the markers for `check-ghci`
 customPandocCompiler :: Compiler (Item String)
-customPandocCompiler = pandocCompilerWith customReaderOptions defaultHakyllWriterOptions
+customPandocCompiler = pandocCompilerWithTransform customReaderOptions defaultHakyllWriterOptions stripMarkers
 
 -- Custom reader options that disable implicit_figures extension
 customReaderOptions :: ReaderOptions

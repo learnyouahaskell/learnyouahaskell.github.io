@@ -1675,7 +1675,7 @@ Because we have to be able to potentially generate an infinite amount of numbers
 We could make a function that generates a finite stream of numbers and a new generator like this:
 
 ```{.haskell:hs}
-finiteRandoms :: (RandomGen g, Random a, Num n) => n -> g -> ([a], g)
+finiteRandoms :: (RandomGen g, Random a, Eq n, Num n) => n -> g -> ([a], g)
 finiteRandoms 0 gen = ([], gen)
 finiteRandoms n gen =
     let (value, newGen) = random gen

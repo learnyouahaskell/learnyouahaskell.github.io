@@ -697,7 +697,7 @@ If we have breadcrumbs, everything is okay and we return a successful new focus,
 Before, these functions took zippers and returned zippers, which meant that we could chain them like this to walk around:
 
 ```{.haskell:hs}
-gchi> let newFocus = (freeTree,[]) -: goLeft -: goRight
+ghci> let newFocus = (freeTree,[]) -: goLeft -: goRight
 ```
 
 But now, instead of returning `Zipper a`, they return `Maybe (Zipper a)`, so chaining functions like this won't work.
