@@ -127,8 +127,8 @@ Definitions are compiled the way GHC compiles a file, and commands run as they w
 Differences in whitespace are ignored, and so are the backtraces that GHC prints after exceptions.
 You can control how a code block runs by adding a class to it, for example ```` ```{.haskell:hs .no-eval} ````:
 
-- `.no-eval`: don't run this block. Use it for incomplete code, for sessions that need typed input, and for outputs that change from run to run.
-- `.hidden`: run this block, but don't show it on the site. Use it for imports and definitions that readers don't need to see.
+- `.no-eval`: don't run this block. Use it for incomplete code, for definitions that come with GHC, for sessions that need typed input, and for outputs that change from run to run.
+- `.hidden`: run this block, but don't show it on the site. Use it only to repeat code that the reader has already seen.
 - `.fresh`: start a new GHCi session first. Use it when earlier definitions get in the way, for example after redefining `Maybe`.
 
 ### Build results

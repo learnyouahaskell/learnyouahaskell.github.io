@@ -58,7 +58,7 @@ By thinking about this box with little feet analogy, we can see how `IO` acts li
 Let's see how `IO` is an instance of `Functor`.
 When we `fmap` a function over an I/O action, we want to get back an I/O action that does the same thing, but has our function applied over its result value.
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Functor IO where
     fmap f action = do
         result <- action
@@ -139,14 +139,14 @@ We usually mark functions that take anything and return anything as `a -> b`.
 `r -> a` is the same thing, we just used different letters for the type variables.
 :::
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Functor ((->) r) where
     fmap f g = (\x -> f (g x))
 ```
 
 If the syntax allowed for it, it could have been written as
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Functor (r ->) where
     fmap f g = (\x -> f (g x))
 ```
@@ -172,7 +172,7 @@ We pipe the output of `r -> a` into the input of `a -> b` to get a function `r -
 If you look at how the instance is defined above, you'll see that it's just function composition.
 Another way to write this instance would be:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Functor ((->) r) where
     fmap = (.)
 ```
@@ -299,7 +299,7 @@ Nothing
 
 If we look at the implementation of `fmap` for, say, `Maybe`, we can figure out why the first functor law holds.
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Functor Maybe where
     fmap f (Just x) = Just (f x)
     fmap f Nothing = Nothing
@@ -482,7 +482,7 @@ It lies in the `Control.Applicative` module and it defines two methods, `pure` a
 It doesn't provide a default implementation for any of them, so we have to define them both if we want something to be an applicative functor.
 The class is defined like so:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 class (Functor f) => Applicative f where
     pure :: a -> f a
     (<*>) :: f (a -> b) -> f a -> f b
@@ -516,7 +516,7 @@ We'll see why soon.
 
 Let's take a look at the `Applicative` instance implementation for `Maybe`.
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Applicative Maybe where
     pure = Just
     Nothing <*> _ = Nothing
@@ -649,7 +649,7 @@ Lists (actually the list type constructor, `[]`) are applicative functors.
 What a surprise!
 Here's how `[]` is an instance of `Applicative`:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Applicative [] where
     pure x = [x]
     fs <*> xs = [f x | f <- fs, x <- xs]
@@ -739,7 +739,7 @@ It's easy to see how `pure f <*> xs` equals `fmap f xs` with lists.
 Another instance of `Applicative` that we've already encountered is `IO`.
 This is how the instance is implemented:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Applicative IO where
     pure = return
     a <*> b = do
@@ -805,7 +805,7 @@ They are rarely used with the applicative style outside of code golf, but they'r
 If you're confused about what `(->) r` means, check out the previous section where we explain how `(->) r` is a functor.
 :::
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Applicative ((->) r) where
     pure x = (\_ -> x)
     f <*> g = \x -> f x (g x)
@@ -875,7 +875,7 @@ You could look at it as `[1 + 3, 2 * 2]`.
 Because one type can't have two instances for the same typeclass, the `ZipList a` type was introduced, which has one constructor `ZipList` that has just one field, and that field is a list.
 Here's the instance:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Applicative ZipList where
         pure x = ZipList (repeat x)
         ZipList fs <*> ZipList xs = ZipList (zipWith (\f x -> f x) fs xs)
@@ -1098,7 +1098,7 @@ It takes a list of I/O actions and returns an I/O action that will perform each 
 That's because to turn an `[IO a]` value into an `IO [a]` value, to make an I/O action that yields a list of results when performed, all those I/O actions have to be sequenced so that they're then performed one after the other when evaluation is forced.
 You can't get the result of an I/O action without performing it.
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 ghci> sequenceA [getLine, getLine, getLine]
 heyh
 ho
@@ -1152,14 +1152,14 @@ So, what does this have to do with this `newtype` keyword?
 Well, think about how we might write the data declaration for our `ZipList a` type.
 One way would be to do it like so:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 data ZipList a = ZipList [a]
 ```
 
 A type that has just one value constructor and that value constructor has just one field that is a list of things.
 We might also want to use record syntax so that we automatically get a function that extracts a list from a `ZipList`:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 data ZipList a = ZipList { getZipList :: [a] }
 ```
 
@@ -1169,7 +1169,7 @@ We had two ways of making an existing type an instance of a type class, so we us
 The `newtype` keyword in Haskell is made exactly for these cases when we want to just take one type and wrap it in something to present it as another type.
 In the actual libraries, `ZipList a` is defined like this:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 newtype ZipList a = ZipList { getZipList :: [a] }
 ```
 
@@ -1237,14 +1237,14 @@ You can think of this as wrapping and unwrapping, but you can also think of it a
 Many times, we want to make our types instances of certain type classes, but the type parameters just don't match up for what we want to do.
 It's easy to make `Maybe` an instance of `Functor`, because the `Functor` type class is defined like this:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 class Functor f where
     fmap :: (a -> b) -> f a -> f b
 ```
 
 So we just start out with:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Functor Maybe where
 ```
 
@@ -1286,7 +1286,7 @@ fmap :: (a -> b) -> Pair c a -> Pair c b
 
 Again, we said `instance Functor (Pair c) where` and so `Pair c` took the place of the `f` in the type class definition for `Functor`:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 class Functor f where
     fmap :: (a -> b) -> f a -> f b
 ```
@@ -1361,6 +1361,11 @@ newtype CoolBool = CoolBool { getCoolBool :: Bool }
 
 We don't have to change our `helloMe` function, because the pattern matching syntax is the same if you use `newtype` or `data` to define your type.
 Let's do the same thing here and apply `helloMe` to an `undefined` value:
+
+```{.haskell:hs .hidden}
+helloMe :: CoolBool -> String
+helloMe (CoolBool _) = "hello"
+```
 
 ```{.haskell:hs}
 ghci> helloMe undefined
@@ -1495,7 +1500,7 @@ There are a lot of other monoids and semigroups to be found in the world of Hask
 It's for types which can act like monoids and semigroups.
 Let's see how the type classes are defined:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 class Semigroup m where
     (<>) :: m -> m -> m
 
@@ -1552,7 +1557,7 @@ Yes, lists are monoids!
 Like we've seen, the `++` function and the empty list `[]` form a monoid.
 The instances are very simple:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Semigroup [a] where
     (<>) = (++)
 
@@ -1635,7 +1640,7 @@ We can have our cake and eat it too.
 The `Data.Monoid` module exports two types for this, namely `Product` and `Sum`.
 `Product` is defined like this:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 newtype Product a =  Product { getProduct :: a }
     deriving (Eq, Ord, Read, Show, Bounded)
 ```
@@ -1643,7 +1648,7 @@ newtype Product a =  Product { getProduct :: a }
 Simple, just a `newtype` wrapper with one type parameter along with some derived instances.
 Its instances for `Semigroup` and `Monoid` go a little something like this:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Num a => Semigroup (Product a) where
     Product x <> Product y = Product (x * y)
 
@@ -1693,14 +1698,14 @@ So if we use `False` as the identity value, it will return `False` when *or*-ed 
 The `newtype` constructor `Any` is an instance of `Monoid` in this fashion.
 It's defined like this:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 newtype Any = Any { getAny :: Bool }
     deriving (Eq, Ord, Read, Show, Bounded)
 ```
 
 Its instances look like so:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Semigroup Any where
         Any x <> Any y = Any (x || y)
 
@@ -1726,14 +1731,14 @@ The other way for `Bool` to be an instance of `Monoid` is to kind of do the oppo
 Logical *and* will return `True` only if both of its parameters are `True`.
 This is the `newtype` declaration, nothing fancy:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 newtype All = All { getAll :: Bool }
         deriving (Eq, Ord, Read, Show, Bounded)
 ```
 
 And these are the instances:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Semigroup All where
         All x <> All y = All (x && y)
 
@@ -1774,7 +1779,7 @@ GT
 With lists, numbers and boolean values, finding monoids was just a matter of looking at already existing commonly used functions and seeing if they exhibit some sort of monoid behavior.
 With `Ordering`, we have to look a bit harder to recognize a monoid, but it turns out that its `Monoid` instance is just as intuitive as the ones we've met so far and also quite useful:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Semigroup Ordering where
     LT <> _ = LT
     EQ <> y = y
@@ -1880,7 +1885,7 @@ One way is to treat `Maybe a` as a monoid only if its type parameter `a` is a se
 We use `Nothing` as the identity, and so if one of the two values that we're `<>`ing is `Nothing`, we keep the other value.
 Here are the instance declarations:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Semigroup a => Semigroup (Maybe a) where
     Nothing <> m = m
     m <> Nothing = m
@@ -1914,7 +1919,7 @@ But if we don't know if the contents are a semigroup, we can't use `<>` between 
 Well, one thing we can do is to just discard the second value and keep the first one.
 For this, the `First a` type exists and this is its definition:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 newtype First a = First { getFirst :: Maybe a }
     deriving (Eq, Ord, Read, Show)
 ```
@@ -1922,7 +1927,7 @@ newtype First a = First { getFirst :: Maybe a }
 We take a `Maybe a` and we wrap it with a `newtype`.
 The `Semigroup` and `Monoid` instances are as follows:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Semigroup (First a) where
     First (Just x) <> _ = First (Just x)
     First Nothing <> x = x
