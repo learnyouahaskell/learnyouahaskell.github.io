@@ -361,7 +361,7 @@ Zippers can be used with pretty much any data structure, so it's no surprise tha
 After all, lists are pretty much like trees, only where a node in a tree has an element (or not) and several subtrees, a node in a list has an element and only a single sub-list.
 When we [implemented our own lists](making-our-own-types-and-typeclasses.html#recursive-data-structures), we defined our data type like so:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 data List a = Empty | Cons a (List a) deriving (Show, Read, Eq, Ord)
 ```
 
@@ -696,7 +696,7 @@ If we have breadcrumbs, everything is okay and we return a successful new focus,
 
 Before, these functions took zippers and returned zippers, which meant that we could chain them like this to walk around:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 ghci> let newFocus = (freeTree,[]) -: goLeft -: goRight
 ```
 

@@ -14,7 +14,7 @@ But how do we make our own?
 Well, one way is to use the `data` keyword to define a type.
 Let's see how the `Bool` type is defined in the standard library.
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 data Bool = False | True
 ```
 
@@ -28,7 +28,7 @@ Both the type name and the value constructors have to be capital cased.
 
 In a similar fashion, we can think of the `Int` type as being defined like this:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 data Int = -2147483648 | -2147483647 | ... | -1 | 0 | 1 | 2 | ... | 2147483647
 ```
 
@@ -356,7 +356,7 @@ This might sound a bit too meta at first, but it's not that complicated.
 If you're familiar with templates in C++, you'll see some parallels.
 To get a clear picture of what type parameters work like in action, let's take a look at how a type we've already met is implemented.
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 data Maybe a = Nothing | Just a
 ```
 
@@ -418,7 +418,7 @@ data Car = Car { company :: String
 
 To this:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 data Car a b c = Car { company :: a
                      , model :: b
                      , year :: c
@@ -443,6 +443,13 @@ ghci> tellCar stang
 A cute little function!
 The type declaration is cute and it works nicely.
 Now what if `Car` was `Car a b c`?
+
+```{.haskell:hs .hidden}
+data Car a b c = Car { company :: a
+                     , model :: b
+                     , year :: c
+                     } deriving (Show)
+```
 
 ```{.haskell:hs}
 tellCar :: (Show a) => Car String String a -> String
@@ -479,7 +486,7 @@ This is a good example of where type parameters are very useful.
 Having maps parameterized enables us to have mappings from any type to any other type, as long as the type of the key is part of the `Ord` typeclass.
 If we were defining a mapping type, we could add a typeclass constraint in the `data` declaration:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 data (Ord k) => Map k v = ...
 ```
 
@@ -660,7 +667,7 @@ If we compare two values of the same type that were made using different constru
 For instance, consider the `Bool` type, which can have a value of either `False` or `True`.
 For the purpose of seeing how it behaves when compared, we can think of it as being implemented like this:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 data Bool = False | True deriving (Ord)
 ```
 
@@ -764,7 +771,7 @@ That's implemented with **type synonyms**.
 Type synonyms don't really do anything per se, they're just about giving some types different names so that they make more sense to someone reading our code and documentation.
 Here's how the standard library defines `String` as a synonym for `[Char]`.
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 type String = [Char]
 ```
 
@@ -846,13 +853,13 @@ Just like we can partially apply functions to get new functions, we can partiall
 Just like we call a function with too few parameters to get back a new function, we can specify a type constructor with too few type parameters and get back a partially applied type constructor.
 If we wanted a type that represents a map (from `Data.Map`) from integers to something, we could either do this:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 type IntMap v = Map Int v
 ```
 
 Or we could do it like this:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 type IntMap = Map Int
 ```
 
@@ -876,7 +883,7 @@ The `::` is in type declarations or in type annotations.
 Another cool data type that takes two types as its parameters is the `Either a b` type.
 This is roughly how it's defined:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 data Either a b = Left a | Right b deriving (Eq, Ord, Read, Show)
 ```
 
@@ -1004,7 +1011,7 @@ This reads just like our definition of lists from one of the previous paragraphs
 It's either an empty list or a combination of a head with some value and a list.
 If you're confused about this, you might find it easier to understand in record syntax.
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 data List a = Empty | Cons { listHead :: a, listTail :: List a} deriving (Show, Read, Eq, Ord)
 ```
 
@@ -1232,7 +1239,7 @@ If we have a type (say, `Car`) and comparing two cars with the equality function
 
 This is how the `Eq` class is defined in the standard prelude:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 class Eq a where
     (==) :: a -> a -> Bool
     (/=) :: a -> a -> Bool
@@ -1294,7 +1301,7 @@ That's called the minimal complete definition for the typeclass --- the minimum 
 To fulfill the minimal complete definition for `Eq`, we have to overwrite either one of `==` or `/=`.
 If `Eq` was defined simply like this:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 class Eq a where
     (==) :: a -> a -> Bool
     (/=) :: a -> a -> Bool
@@ -1338,7 +1345,7 @@ But if we want lights to appear like `"Red light"`, then we have to make the ins
 You can also make typeclasses that are subclasses of other typeclasses.
 The `class` declaration for `Num` is a bit long, but here's the first part:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 class (Eq a) => Num a where
    ...
 ```
@@ -1354,7 +1361,7 @@ But how are the `Maybe` or list types made as instances of typeclasses?
 What makes `Maybe` different from, say, `TrafficLight` is that `Maybe` in itself isn't a concrete type, it's a type constructor that takes one type parameter (like `Char` or something) to produce a concrete type (like `Maybe Char`).
 Let's take a look at the `Eq` typeclass again:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 class Eq a where
     (==) :: a -> a -> Bool
     (/=) :: a -> a -> Bool
@@ -1365,7 +1372,7 @@ class Eq a where
 From the type declarations, we see that the `a` is used as a concrete type because all the types in functions have to be concrete (remember, you can't have a function of the type `a -> Maybe` but you can have a function of `a -> Maybe a` or `Maybe Int -> Maybe String`).
 That's why we can't do something like
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Eq Maybe where
     ...
 ```
@@ -1375,7 +1382,7 @@ It's a type constructor that takes one parameter and then produces a concrete ty
 It would also be tedious to write `instance Eq (Maybe Int) where`, `instance Eq (Maybe Char) where`, etc. for every type ever.
 So we could write it out like so:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Eq (Maybe m) where
     Just x == Just y = x == y
     Nothing == Nothing = True
@@ -1393,7 +1400,7 @@ Can you spot it?
 We use `==` on the contents of the `Maybe` but we have no assurance that what the `Maybe` contains can be used with `Eq`!
 That's why we have to modify our `instance` declaration like this:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance (Eq m) => Eq (Maybe m) where
     Just x == Just y = x == y
     Nothing == Nothing = True
@@ -1573,7 +1580,7 @@ And you're right, the list type is part of the `Functor` typeclass.
 What better way to get to know the `Functor` typeclass than to see how it's implemented?
 Let's take a peek.
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 class Functor f where
     fmap :: (a -> b) -> f a -> f b
 ```
@@ -1599,7 +1606,7 @@ My friends, I think we have ourselves a functor!
 In fact, `map` is just a `fmap` that works only on lists.
 Here's how the list is an instance of the `Functor` typeclass.
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Functor [] where
     fmap = map
 ```
@@ -1629,7 +1636,7 @@ For one, the `Maybe a` type.
 In a way, it's like a box that can either hold nothing, in which case it has the value of `Nothing`, or it can hold one item, like `"HAHA"`, in which case it has a value of `Just "HAHA"`.
 Here's how `Maybe` is a functor.
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Functor Maybe where
     fmap f (Just x) = Just (f x)
     fmap f Nothing = Nothing
@@ -1686,7 +1693,7 @@ Hmmm!
 I know, we'll partially apply `Either` by feeding it only one parameter so that it has one free parameter.
 Here's how `Either a` is a functor in the standard libraries:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Functor (Either a) where
     fmap f (Right x) = Right (f x)
     fmap f (Left x) = Left x
@@ -1700,7 +1707,7 @@ In the implementation, we mapped in the case of a `Right` value constructor, but
 Why is that?
 Well, if we look back at how the `Either a b` type is defined, it's kind of like:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 data Either a b = Left a | Right b
 ```
 
@@ -1830,7 +1837,7 @@ When we wanted to make `Either` a part of the `Functor` typeclass, we had to par
 In other words, `Functor` wants types of kind `* -> *` and so we had to partially apply `Either` to get a type of kind `* -> *` instead of its original kind `* -> * -> *`.
 If we look at the definition of `Functor` again
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 class Functor f where
     fmap :: (a -> b) -> f a -> f b
 ```

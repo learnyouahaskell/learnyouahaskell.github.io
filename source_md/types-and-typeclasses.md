@@ -369,11 +369,11 @@ The string `"13"` cannot be parsed as a `Bool`, but `read` tries to anyway, and 
 
 If you put the same code as before in a file instead of in GHCi, things are a bit different:
 
-```{.haskell: .ghci}
+```{.haskell: .ghci .no-eval}
 -- file: oops.hs
 four = read "4"
 ```
-```{.haskell: .ghci}
+```{.haskell: .ghci .no-eval}
 ghci> :l oops.hs
 oops.hs:2:8: error: [GHC-39999]
     • Ambiguous type variable ‘a0’ arising from a use of ‘read’

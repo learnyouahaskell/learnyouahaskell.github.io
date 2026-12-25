@@ -132,7 +132,7 @@ So if you want to make a function that subtracts 4 from the number it gets as a 
 
 What happens if we try to just do `multThree 3 4` in GHCi instead of binding it to a name or passing it to another function?
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 ghci> multThree 3 4
 <interactive>:1:1: error: [GHC-39999]
     • No instance for ‘Show (a0 -> a0)’ arising from a use of ‘print’
