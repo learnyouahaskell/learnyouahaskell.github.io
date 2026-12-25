@@ -33,7 +33,7 @@ ghci> :t 'a'
 ghci> :t True
 True :: Bool
 ghci> :t "HELLO!"
-"HELLO!" :: [Char]
+"HELLO!" :: String
 ghci> :t (True, 'a')
 (True, 'a') :: (Bool, Char)
 ghci> :t 4 == 5
@@ -49,7 +49,8 @@ It's not hard to conclude that it stands for *character*.
 `True` is of a `Bool` type.
 That makes sense.
 But what's this?
-Examining the type of `"HELLO!"` yields a `[Char]`.
+Examining the type of `"HELLO!"` yields a `String`.
+That's just another name for `[Char]`.
 The square brackets denote a list.
 So we read that as it being *a list of characters*.
 Unlike lists, each tuple length has its own type.
@@ -149,9 +150,10 @@ Note that the empty tuple `()`{.label .type} is also a type which can only have 
 What do you think is the type of the `head` function?
 Because `head` takes a list of any type and returns the first element, so what could it be?
 Let's check!
+The `+d` tells GHCi to show a simpler version of the type.
 
 ```{.haskell: .ghci}
-ghci> :t head
+ghci> :t +d head
 head :: [a] -> a
 ```
 
@@ -196,7 +198,7 @@ What's the type signature of the `==` function?
 
 ```{.haskell: .ghci}
 ghci> :t (==)
-(==) :: (Eq a) => a -> a -> Bool
+(==) :: Eq a => a -> a -> Bool
 ```
 
 ::: {.hintbox}
@@ -242,7 +244,7 @@ True
 
 ```{.haskell: .ghci}
 ghci> :t (>)
-(>) :: (Ord a) => a -> a -> Bool
+(>) :: Ord a => a -> a -> Bool
 ```
 
 All the types we covered so far except for functions are part of `Ord`.
@@ -325,7 +327,7 @@ Let's take a look at the type signature of `read`.
 
 ```{.haskell: .ghci}
 ghci> :t read
-read :: (Read a) => String -> a
+read :: Read a => String -> a
 ```
 
 See?
@@ -444,7 +446,7 @@ Let's examine the type of a number.
 
 ```{.haskell: .ghci}
 ghci> :t 20
-20 :: (Num t) => t
+20 :: Num a => a
 ```
 
 It appears that whole numbers are also polymorphic constants.
@@ -466,7 +468,7 @@ If we examine the type of `*`, we'll see that it accepts all numbers.
 
 ```{.haskell: .ghci}
 ghci> :t (*)
-(*) :: (Num a) => a -> a -> a
+(*) :: Num a => a -> a -> a
 ```
 
 It takes two numbers of the same type and returns a number of that type.

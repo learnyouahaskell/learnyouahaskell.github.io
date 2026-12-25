@@ -182,7 +182,7 @@ Do `:m + Control.Monad.Instances`, since that's where the instance is defined an
 
 ```{.haskell:hs}
 ghci> :t fmap (*3) (+100)
-fmap (*3) (+100) :: (Num a) => a -> a
+fmap (*3) (+100) :: Num b => b -> b
 ghci> fmap (*3) (+100) 1
 303
 ghci> (*3) `fmap` (+100) $ 1
@@ -227,9 +227,9 @@ Let's play around with that idea by using GHCi's `:t` command:
 
 ```{.haskell:hs}
 ghci> :t fmap (*2)
-fmap (*2) :: (Num a, Functor f) => f a -> f a
+fmap (*2) :: (Functor f, Num b) => f b -> f b
 ghci> :t fmap (replicate 3)
-fmap (replicate 3) :: (Functor f) => f a -> f [a]
+fmap (replicate 3) :: Functor f => f a -> f [a]
 ```
 
 The expression `fmap (*2)` is a function that takes a functor `f` over numbers and returns a functor over numbers.
@@ -357,7 +357,7 @@ CJust 0 "haha"
 ghci> :t CNothing
 CNothing :: CMaybe a
 ghci> :t CJust 0 "haha"
-CJust 0 "haha" :: CMaybe [Char]
+CJust 0 "haha" :: CMaybe String
 ghci> CJust 100 [1,2,3]
 CJust 100 [1,2,3]
 ```
@@ -453,7 +453,7 @@ fmap compare (Just 'a') :: Maybe (Char -> Ordering)
 ghci> :t fmap compare "A LIST OF CHARS"
 fmap compare "A LIST OF CHARS" :: [Char -> Ordering]
 ghci> :t fmap (\x y z -> x + y / z) [3,4,5,6]
-fmap (\x y z -> x + y / z) [3,4,5,6] :: (Fractional a) => [a -> a -> a]
+fmap (\x y z -> x + y / z) [3,4,5,6] :: Fractional t => [t -> t -> t]
 ```
 
 If we map `compare`, which has a type of `(Ord a) => a -> a -> Ordering` over a list of characters, we get a list of functions of type `Char -> Ordering`, because the function `compare` gets partially applied with the characters in the list.
@@ -466,7 +466,7 @@ Well for one, we can map functions that take these functions as parameters over 
 ```{.haskell:hs}
 ghci> let a = fmap (*) [1,2,3,4]
 ghci> :t a
-a :: [Integer -> Integer]
+a :: Num a => [a -> a]
 ghci> fmap (\f -> f 9) a
 [9,18,27,36]
 ```
@@ -832,7 +832,7 @@ The instance implementation for `<*>` is a bit cryptic, so it's best if we just 
 
 ```{.haskell:hs}
 ghci> :t (+) <$> (+3) <*> (*100)
-(+) <$> (+3) <*> (*100) :: (Num a) => a -> a
+(+) <$> (+3) <*> (*100) :: Num b => b -> b
 ghci> (+) <$> (+3) <*> (*100) $ 5
 508
 ```
@@ -1983,10 +1983,10 @@ But we already know these functions, what's so new about this?
 Let's compare the types of `Foldable`'s `foldr` and the `foldr` from the `Prelude` to see how they differ:
 
 ```{.haskell:hs}
-ghci> :t foldr
+ghci> :t +d foldr
 foldr :: (a -> b -> b) -> b -> [a] -> b
 ghci> :t F.foldr
-F.foldr :: (F.Foldable t) => (a -> b -> b) -> b -> t a -> b
+F.foldr :: Foldable t => (a -> b -> b) -> b -> t a -> b
 ```
 
 Ah!
