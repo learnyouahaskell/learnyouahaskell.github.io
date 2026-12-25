@@ -1941,44 +1941,46 @@ Well, it can also take the type of `Word8`.
 
 ```{.haskell:hs}
 ghci> B.pack [99,97,110]
-Chunk "can" Empty
+"can"
 ghci> B.pack [98..120]
-Chunk "bcdefghijklmnopqrstuvwx" Empty
+"bcdefghijklmnopqrstuvwx"
 ```
 
 As you can see, you usually don't have to worry about the `Word8` too much, because the type system can make the numbers choose that type.
 If you try to use a big number, like `336` as a `Word8`, it will just wrap around to `80`.
 
 We packed only a handful of values into a `ByteString`, so they fit inside one chunk.
-The `Empty` is like the `[]` for lists.
 
 `unpack`{.label .function} is the inverse function of `pack`.
 It takes a bytestring and turns it into a list of bytes.
 
 `fromChunks`{.label .function} takes a list of strict bytestrings and converts it to a lazy bytestring.
 `toChunks`{.label .function} takes a lazy bytestring and converts it to a list of strict ones.
+GHCi doesn't show where the chunks of a lazy bytestring begin and end, so we can use `toChunks` to see them.
 
 ```{.haskell:hs}
 ghci> B.fromChunks [S.pack [40,41,42], S.pack [43,44,45], S.pack [46,47,48]]
-Chunk "()*" (Chunk "+,-" (Chunk "./0" Empty))
+"()*+,-./0"
+ghci> B.toChunks $ B.fromChunks [S.pack [40,41,42], S.pack [43,44,45], S.pack [46,47,48]]
+["()*","+,-","./0"]
 ```
 
 This is good if you have a lot of small strict bytestrings and you want to process them efficiently without joining them into one big strict bytestring in memory first.
 
-The bytestring version of `:` is called `cons`{.label .function} It takes a byte and a bytestring and puts the byte at the beginning.
+The bytestring version of `:` is called `cons`{.label .function}.
+It takes a byte and a bytestring and puts the byte at the beginning.
 It's lazy though, so it will make a new chunk even if the first chunk in the bytestring isn't full.
 That's why it's better to use the strict version of `cons`, `cons'`{.label .function} if you're going to be inserting a lot of bytes at the beginning of a bytestring.
 
 ```{.haskell:hs}
-ghci> B.cons 85 $ B.pack [80,81,82,84]
-Chunk "U" (Chunk "PQRT" Empty)
-ghci> B.cons' 85 $ B.pack [80,81,82,84]
-Chunk "UPQRT" Empty
-ghci> foldr B.cons B.empty [50..60]
-Chunk "2" (Chunk "3" (Chunk "4" (Chunk "5" (Chunk "6" (Chunk "7" (Chunk "8" (Chunk "9" (Chunk ":" (Chunk ";" (Chunk "<"
-Empty))))))))))
-ghci> foldr B.cons' B.empty [50..60]
-Chunk "23456789:;<" Empty
+ghci> B.toChunks $ B.cons 85 $ B.pack [80,81,82,84]
+["U","PQRT"]
+ghci> B.toChunks $ B.cons' 85 $ B.pack [80,81,82,84]
+["UPQRT"]
+ghci> B.toChunks $ foldr B.cons B.empty [50..60]
+["2","3","4","5","6","7","8","9",":",";","<"]
+ghci> B.toChunks $ foldr B.cons' B.empty [50..60]
+["23456789:;<"]
 ```
 
 As you can see, `empty`{.label .function} makes an empty bytestring.
