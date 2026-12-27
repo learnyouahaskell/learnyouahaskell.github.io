@@ -203,3 +203,9 @@ body.dark-mode img {
 body.dark-mode img.full-opacity {
     opacity: 1;
 }
+
+/* The drawings have black lines on transparency: outline them so they show */
+body.dark-mode #content img {
+    filter: drop-shadow(1px 0 0 #ddd) drop-shadow(-1px 0 0 #ddd)
+            drop-shadow(0 1px 0 #ddd) drop-shadow(0 -1px 0 #ddd);
+}
