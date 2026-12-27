@@ -32,7 +32,7 @@ In a similar fashion, we can think of the `Int` type as being defined like this:
 data Int = -2147483648 | -2147483647 | ... | -1 | 0 | 1 | 2 | ... | 2147483647
 ```
 
-![caveman](assets/images/making-our-own-types-and-typeclasses/caveman.png){.left width=220 height=215}
+![A puzzled caveman with a club next to a large stone block](assets/images/making-our-own-types-and-typeclasses/caveman.png){.left width=220 height=215}
 
 The first and last value constructors are the minimum and maximum possible values of `Int`.
 It's not actually defined like this, the ellipses are here because we omitted a heapload of numbers, so this is just for illustrative purposes.
@@ -222,7 +222,7 @@ Also, whoever uses our module can't pattern match against the value constructors
 
 ## Record syntax {#record-syntax}
 
-![record](assets/images/making-our-own-types-and-typeclasses/record.png){.right width=208 height=97}
+![A record player](assets/images/making-our-own-types-and-typeclasses/record.png){.right width=208 height=97}
 
 OK, we've been tasked with creating a data type that describes a person.
 The info that we want to store about that person is: first name, last name, age, height, phone number, and favorite ice-cream flavor.
@@ -360,7 +360,7 @@ To get a clear picture of what type parameters work like in action, let's take a
 data Maybe a = Nothing | Just a
 ```
 
-![yeti](assets/images/making-our-own-types-and-typeclasses/yeti.png){.left width=209 height=260}
+![A shaggy white yeti](assets/images/making-our-own-types-and-typeclasses/yeti.png){.left width=209 height=260}
 
 The `a` here is the type parameter.
 And because there's a type parameter involved, we call `Maybe` a type constructor.
@@ -463,7 +463,7 @@ ghci> :t Car "Ford" "Mustang" "nineteen sixty seven"
 Car "Ford" "Mustang" "nineteen sixty seven" :: Car [Char] [Char] [Char]
 ```
 
-![meekrat](assets/images/making-our-own-types-and-typeclasses/meekrat.png){.right width=150 height=267}
+![A meerkat standing upright](assets/images/making-our-own-types-and-typeclasses/meekrat.png){.right width=150 height=267}
 
 In real life though, we'd end up using `Car String String Int` most of the time and so it would seem that parameterizing the `Car` type isn't really worth it.
 We usually use type parameters when the type that's contained inside the data type's various value constructors isn't really that important for the type to work.
@@ -537,7 +537,7 @@ Vector 148 666 222
 
 ## Derived instances {#derived-instances}
 
-![gob](assets/images/making-our-own-types-and-typeclasses/gob.png){.right width=112 height=350}
+![Gob Bluth from Arrested Development riding his Segway](assets/images/making-our-own-types-and-typeclasses/gob.png){.right width=112 height=350}
 
 In the [Typeclasses 101](types-and-typeclasses.html#typeclasses-101) section, we explained the basics of typeclasses.
 We explained that a typeclass is a sort of interface that defines some behavior.
@@ -768,7 +768,7 @@ Here's how the standard library defines `String` as a synonym for `[Char]`.
 type String = [Char]
 ```
 
-![chicken](assets/images/making-our-own-types-and-typeclasses/chicken.png){.left width=169 height=225}
+![A chicken](assets/images/making-our-own-types-and-typeclasses/chicken.png){.left width=169 height=225}
 
 We've introduced the `type` keyword.
 The keyword might be misleading to some, because we're not actually making anything new (we did that with the `data` keyword), but we're just making a synonym for an already existing type.
@@ -977,7 +977,7 @@ But now, we have information about the failure in our result type.
 
 ## Recursive data structures {#recursive-data-structures}
 
-![the fonz](assets/images/making-our-own-types-and-typeclasses/thefonz.png){.right width=168 height=301}
+![The Fonz from Happy Days, grinning in a leather jacket and giving a thumbs up](assets/images/making-our-own-types-and-typeclasses/thefonz.png){.right width=168 height=301}
 
 As we've seen, a constructor in an algebraic data type can have several (or none at all) fields and each field must be of some concrete type.
 With that in mind, we can make types whose constructors have fields that are of the same type!
@@ -1095,7 +1095,7 @@ We can match on `:-:` because it is a constructor for our own list type and we c
 Same goes for `[]`.
 Because pattern matching works (only) on constructors, we can match for stuff like that, normal prefix constructors or stuff like `8` or `'a'`, which are basically constructors for the numeric and character types, respectively.
 
-![binary search tree](assets/images/making-our-own-types-and-typeclasses/binarytree.png){.left width=323 height=225}
+![A binary search tree with 5 at the root. Its left child 3 has children 1 and 4, and its right child 7 has children 6 and 8](assets/images/making-our-own-types-and-typeclasses/binarytree.png){.left width=323 height=225}
 
 Now, we're going to implement a **binary search tree**.
 If you're not familiar with binary search trees from languages like C, here's what they are: an element points to two elements, one on its left and one on its right.
@@ -1214,7 +1214,7 @@ We can use them to make anything from boolean values and weekday enumerations to
 
 ## Typeclasses 102 {#typeclasses-102}
 
-![tweet](assets/images/making-our-own-types-and-typeclasses/trafficlight.png){.right width=175 height=480}
+![A small blue bird perched on top of a traffic light](assets/images/making-our-own-types-and-typeclasses/trafficlight.png){.right width=175 height=480}
 
 So far, we've learned about some of the standard Haskell typeclasses and we've seen which types are in them.
 We've also learned how to automatically make our own types instances of the standard typeclasses by asking Haskell to derive the instances for us.
@@ -1428,7 +1428,7 @@ I think that's pretty cool.
 
 ## A yes-no typeclass {#a-yes-no-typeclass}
 
-![yesno](assets/images/making-our-own-types-and-typeclasses/yesno.png){.left width=201 height=111}
+![A happy green face next to an angry red face](assets/images/making-our-own-types-and-typeclasses/yesno.png){.left width=201 height=111}
 
 In JavaScript and some other weakly typed languages, you can put almost anything inside an if expression.
 For example, you can do all of the following: `if (0) alert("YEAH!") else alert("NO!")`, `if ("") alert ("YEAH!") else alert("NO!")`, `if (false) alert("YEAH") else alert("NO!)`, etc. and all of these will throw an alert of `NO!`.
@@ -1580,7 +1580,7 @@ class Functor f where
     fmap :: (a -> b) -> f a -> f b
 ```
 
-![I AM FUNCTOOOOR!!!](assets/images/making-our-own-types-and-typeclasses/functor.png){.right width=220 height=441}
+![A rusty robot with a lambda on its chest, its parts floating separately](assets/images/making-our-own-types-and-typeclasses/functor.png){.right width=220 height=441}
 
 Alright.
 We see that it defines one function, `fmap`, and doesn't provide any default implementation for it.
@@ -1737,7 +1737,7 @@ We'll go over the functor laws in more detail in one of the next chapters.
 
 ## Kinds and some type-foo {#kinds-and-some-type-foo}
 
-![TYPE FOO MASTER](assets/images/making-our-own-types-and-typeclasses/typefoo.png){.right width=287 height=400}
+![An old martial arts master with a long white beard and orange robes](assets/images/making-our-own-types-and-typeclasses/typefoo.png){.right width=287 height=400}
 
 Type constructors take other types as parameters to eventually produce concrete types.
 That kind of reminds me of functions, which take values as parameters to produce values.

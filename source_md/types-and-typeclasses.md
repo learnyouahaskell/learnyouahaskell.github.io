@@ -5,7 +5,7 @@ title: "Types and Typeclasses"
 
 ## Believe the type {#believe-the-type}
 
-![moo](assets/images/types-and-typeclasses/cow.png){.left width=180 height=127}
+![A cow with a tag reading cow](assets/images/types-and-typeclasses/cow.png){.left width=180 height=127}
 
 Previously we mentioned that Haskell has a static type system.
 The type of every expression is known at compile time, which leads to safer code.
@@ -40,7 +40,7 @@ ghci> :t 4 == 5
 4 == 5 :: Bool
 ```
 
-![bomb](assets/images/types-and-typeclasses/bomb.png){.right width=171 height=144}
+![A round black bomb with a lit fuse, labelled BOMB](assets/images/types-and-typeclasses/bomb.png){.right width=171 height=144}
 Here we see that doing `:t` on an expression prints out the expression followed by `::` and its type.
 `::` is read as "has type of".
 Explicit types are always denoted with the first letter in capital case.
@@ -155,7 +155,7 @@ ghci> :t head
 head :: [a] -> a
 ```
 
-![box](assets/images/types-and-typeclasses/box.png){.left width=130 height=93}
+![A cardboard box labelled with the letter a](assets/images/types-and-typeclasses/box.png){.left width=130 height=93}
 Hmmm!
 What is this `a`?
 Is it a type?
@@ -184,7 +184,7 @@ It just states that the first component's type and the return value's type are t
 
 ## Typeclasses 101 {#typeclasses-101}
 
-![class](assets/images/types-and-typeclasses/classes.png){.right width=210 height=158}
+![A child drawing a smiling sun on a chalkboard](assets/images/types-and-typeclasses/classes.png){.right width=210 height=158}
 
 A typeclass is a sort of interface that defines some behavior.
 If a type is a part of a typeclass, that means that it supports and implements the behavior the typeclass describes.

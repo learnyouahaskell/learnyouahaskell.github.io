@@ -5,7 +5,7 @@ title: "Modules"
 
 ## Loading modules {#loading-modules}
 
-![modules](assets/images/modules/modules.png){.right width=230 height=162}
+![A toy brick figure holding a large red brick](assets/images/modules/modules.png){.right width=230 height=162}
 
 A Haskell module is a collection of related functions, types and typeclasses.
 A Haskell program is a collection of modules where the main module loads up the other modules and then uses the functions defined in them to do something.
@@ -144,7 +144,7 @@ ghci> map sum $ transpose [[0,3,5,9],[10,0,0,9],[8,5,1,-1]]
 When we transpose these three lists, the third powers are then in the first row, the second powers in the second one and so on.
 Mapping `sum` to that produces our desired result.
 
-![shopping lists](assets/images/modules/legolists.png){.left width=230 height=212}
+![A toy brick figure holding a shopping list and a red brick basket](assets/images/modules/legolists.png){.left width=230 height=212}
 
 `foldl'`{.label .function} and `foldl1'`{.label .function} are stricter versions of their respective lazy incarnations.
 When using lazy folds on really big lists, you might often get a stack overflow error.
@@ -653,7 +653,7 @@ When you're dealing with *By* functions that take an equality function, you usua
 
 ## Data.Char {#data-char}
 
-![lego char](assets/images/modules/legochar.png){.right width=230 height=323}
+![A toy brick figure next to a large letter T built from green bricks](assets/images/modules/legochar.png){.right width=230 height=323}
 
 The `Data.Char` module does what its name suggests.
 It exports functions that deal with characters.
@@ -929,7 +929,7 @@ ghci> findKey "christopher" phoneBook
 Nothing
 ```
 
-![legomap](assets/images/modules/legomap.png){.left width=214 height=240}
+![A puzzled toy brick figure reading a map](assets/images/modules/legomap.png){.left width=214 height=240}
 
 Works like a charm!
 If we have the friend's phone number, we `Just` get the number, otherwise we get `Nothing`.
@@ -1140,7 +1140,7 @@ You can see a complete list of functions in the [documentation](https://hackage.
 
 ## Data.Set {#data-set}
 
-![legosets](assets/images/modules/legosets.png){.right width=150 height=236}
+![A toy brick figure playing tennis](assets/images/modules/legosets.png){.right width=150 height=236}
 
 The `Data.Set` module offers us, well, sets.
 Like sets from mathematics.
@@ -1263,7 +1263,7 @@ ghci> nub "HEY WHATS CRACKALACKIN"
 
 ## Making our own modules {#making-our-own-modules}
 
-![making modules](assets/images/modules/making_modules.png){.right width=345 height=224}
+![A toy brick figure next to a pile of colorful bricks](assets/images/modules/making_modules.png){.right width=345 height=224}
 
 We've looked at some cool modules so far, but how do we make our own module?
 Almost every programming language enables you to split your code up into several files and Haskell is no different.

@@ -3,7 +3,7 @@ chapter: 14
 title: "Zippers"
 ---
 
-![hi im chet](assets/images/zippers/60sdude.png){.right width=122 height=407}
+![A smiling man in 1960s clothes with thick-rimmed glasses](assets/images/zippers/60sdude.png){.right width=122 height=407}
 
 While Haskell's purity comes with a whole bunch of benefits, it makes us tackle some problems differently than we would in impure languages.
 Because of referential transparency, one value is as good as another in Haskell if it represents the same thing.
@@ -62,7 +62,7 @@ freeTree =
 
 And here's this tree represented graphically:
 
-![polly says her back hurts](assets/images/zippers/pollywantsa.png){.center width=780 height=504}
+![A tree of letters with P at the root. Its left child O has children L (with N and T) and Y (with S and A). Its right child L has children W (with C and R) and A (with A and C)](assets/images/zippers/pollywantsa.png){.center width=780 height=504}
 
 Notice that `W` in the tree there?
 Say we want to change it into a `P`.
@@ -136,7 +136,7 @@ In the next section, we'll find a better way of focusing on a subtree, one that 
 
 ## A trail of breadcrumbs {#a-trail-of-breadcrumbs}
 
-![whoop dee doo](assets/images/zippers/bread.png){.right width=321 height=250}
+![A whistling loaf of bread strolling along and leaving a trail of crumbs](assets/images/zippers/bread.png){.right width=321 height=250}
 
 Okay, so for focusing on a subtree, we want something better than just a list of directions that we always follow from the root of our tree.
 Would it help if we start at the root of the tree and move either left or right one step at a time and sort of leave breadcrumbs?
@@ -172,7 +172,7 @@ ghci> goLeft (goRight (freeTree, []))
 (Node 'W' (Node 'C' Empty Empty) (Node 'R' Empty Empty),[L,R])
 ```
 
-![almostthere](assets/images/zippers/almostzipper.png){.left width=399 height=224}
+![A pair: a tree with W at the root and children C and R, and the breadcrumb list [L,R]](assets/images/zippers/almostzipper.png){.left width=399 height=224}
 
 Okay, so now we have a tree that has `'W'` in its root and `'C'` in the root of its left subtree and `'R'` in the root of its right subtree.
 The breadcrumbs are `[L,R]`, because we first went right and then left.
@@ -258,7 +258,7 @@ goUp (t, LeftCrumb x r:bs) = (Node x t r, bs)
 goUp (t, RightCrumb x l:bs) = (Node x l t, bs)
 ```
 
-![asstronaut](assets/images/zippers/asstronaut.png){.left width=511 height=433}
+![A confused astronaut floating in space](assets/images/zippers/asstronaut.png){.left width=511 height=433}
 
 We're focusing on the tree `t` and we check what the latest `Crumb` is.
 If it's a `LeftCrumb`, then we construct a new tree where our tree `t` is the left subtree and we use the information about the right subtree that we didn't visit and the element to fill out the rest of the `Node`.
@@ -365,7 +365,7 @@ When we [implemented our own lists](making-our-own-types-and-typeclasses.html#re
 data List a = Empty | Cons a (List a) deriving (Show, Read, Eq, Ord)
 ```
 
-![the best damn thing](assets/images/zippers/picard.png){.right width=355 height=380}
+![Captain Picard from Star Trek in his red and black uniform](assets/images/zippers/picard.png){.right width=355 height=380}
 
 Contrast this with our definition of our binary tree and it's easy to see how lists can be viewed as trees where each node has only one subtree.
 
@@ -478,7 +478,7 @@ That's actually what my disk contains right now.
 
 ### A zipper for our file system 
 
-![spongedisk](assets/images/zippers/spongedisk.png){.right width=243 height=271}
+![A hard disk drive dressed up as SpongeBob SquarePants](assets/images/zippers/spongedisk.png){.right width=243 height=271}
 
 Now that we have a file system, all we need is a zipper so we can zip and zoom around it and add, modify and remove files as well as folders.
 Like with binary trees and lists, we're going to be leaving breadcrumbs that contain info about all the stuff that we chose not to visit.
@@ -541,7 +541,7 @@ nameIs name (File fileName _) = name == fileName
 That file has to be in the current focused folder.
 This function doesn't search all over the place, it just looks at the current folder.
 
-![wow cool great](assets/images/zippers/cool.png){.left width=205 height=197}
+![A green road sign reading Cool with an arrow](assets/images/zippers/cool.png){.left width=205 height=197}
 
 First we use `break` to break the list of items in a folder into those that precede the file that we're searching for and those that come after it.
 If you remember, `break` takes a predicate and a list and returns a pair of lists.
@@ -631,7 +631,7 @@ goLeft :: Zipper a -> Zipper a
 goLeft (Node x l r, bs) = (l, LeftCrumb x r:bs)
 ```
 
-![falling for you](assets/images/zippers/bigtree.png){.right width=247 height=367}
+![A giant tree growing on top of the Earth, with a tiny figure falling from it](assets/images/zippers/bigtree.png){.right width=247 height=367}
 
 But what if the tree we're stepping off from is an empty tree?
 That is, what if it's not a `Node`, but an `Empty`?
