@@ -29,7 +29,7 @@ Both the type name and the value constructors have to be capital cased.
 In a similar fashion, we can think of the `Int` type as being defined like this:
 
 ```{.haskell:hs}
-data Int = -2147483648 | -2147483647 | ... | -1 | 0 | 1 | 2 | ... | 2147483647
+data Int = -9223372036854775808 | -9223372036854775807 | ... | -1 | 0 | 1 | 2 | ... | 9223372036854775807
 ```
 
 ![caveman](assets/images/making-our-own-types-and-typeclasses/caveman.png){.left width=220 height=215}

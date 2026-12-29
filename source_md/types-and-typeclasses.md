@@ -93,7 +93,7 @@ Here's an overview of some common types.
 It's used for whole numbers.
 `7` can be an `Int` but `7.2` cannot.
 `Int` is bounded, which means that it has a minimum and a maximum value.
-Usually on 32-bit machines the maximum possible `Int` is 2147483647 and the minimum is -2147483648.
+The maximum possible `Int` is 9223372036854775807 and the minimum is -9223372036854775808 (older 32-bit machines have a smaller range).
 
 `Integer`{.label .type} stands for, er ... also integer.
 The main difference is that it's not bounded so it can be used to represent really really big numbers.
