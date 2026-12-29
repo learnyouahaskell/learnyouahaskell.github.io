@@ -30,14 +30,18 @@ data ProblemKind
     | DefinitionFails Text      -- ^ GHCi's message
     | NoReply                   -- ^ ran for too long, or waits for input
     | Skipped                   -- ^ an earlier command has ended the session
+    | UnknownClass              -- ^ probably a misspelled marker
     deriving (Eq, Show)
 
 -- | Runs the blocks of one chapter from top to bottom, with a time limit
--- in seconds for each command. Returns the problems of each block that ran.
+-- in seconds for each command. Returns the problems of each block.
 checkBlocks :: Int -> [Block] -> IO [[Problem]]
-checkBlocks seconds = fmap concat . mapM session . sessions . filter ((NoEval `notElem`) . blockMarkers)
+checkBlocks seconds = fmap concat . mapM session . sessions
   where
-    session blocks = withGhci seconds $ \ghci -> mapM (checkBlock ghci) blocks
+    session blocks = withGhci seconds $ \ghci -> forM blocks $ \block -> do
+        let unknown = [ Problem (blockLine block) ("." <> c) UnknownClass | Unknown c <- blockMarkers block ]
+        found <- if NoEval `elem` blockMarkers block then return [] else checkBlock ghci block
+        return (unknown ++ found)
     sessions [] = []
     sessions (b : bs) = let (same, rest) = break ((Fresh `elem`) . blockMarkers) bs in (b : same) : sessions rest
 
@@ -127,4 +131,5 @@ printProblem file (Problem line command kind) = do
         DefinitionFails _ -> "this doesn't compile"
         NoReply -> "GHCi didn't finish (it takes too long, prints too much or waits for input)"
         Skipped -> "not run, because an earlier command ended the session"
+        UnknownClass -> "unknown class, probably a misspelled marker"
     indent = T.intercalate "\n" . map ("    " <>) . take 15 . T.lines . T.take 2000

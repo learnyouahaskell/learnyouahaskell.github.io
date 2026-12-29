@@ -28,6 +28,9 @@ parsing = testGroup "parsing chapters"
   , testCase "reads the markers" $
       map blockMarkers (parseBlocks (doc ["```{.haskell:hs .no-eval}", "```", "```{.haskell:ghci .fresh .hidden}", "```"]))
         @?= [[NoEval], [Fresh, Hidden]]
+  , testCase "notices classes that it doesn't know" $
+      map blockMarkers (parseBlocks (doc ["```{.haskell: .ghci .hiden}", "```", "```{.haskell:nogutter:nocontrols:hs}", "```"]))
+        @?= [[Unknown "hiden"], []]
   , testCase "skips blocks that aren't Haskell" $
       parseBlocks (doc ["```{.plain}", "ghci> 1", "```", "```", "ghci> 1", "```"]) @?= []
   , testCase "an empty prompt isn't a command" $
@@ -83,6 +86,12 @@ running = testGroup "running GHCi"
   , clean "fresh blocks forget earlier definitions"
       (hs ["data Maybe a = Nothing | Just a"] <> block ".haskell:hs .fresh" ["ghci> Just 3", "Just 3"])
   , clean "hidden blocks run" (block ".haskell:hs .hidden" ["import Data.Char"] <> ghci ["ghci> ord 'a'", "97"])
+  , problems "misspelled markers are reported, and the listing still runs"
+      (block ".haskell:hs .hiden" ["import Data.Char"] <> ghci ["ghci> ord 'a'", "97"])
+      [Problem 1 ".hiden" UnknownClass]
+  , problems "misspelled markers are reported on no-eval blocks too"
+      (block ".haskell:hs .no-eval .frsh" ["nonsense ="])
+      [Problem 1 ".frsh" UnknownClass]
   , problems "wrong output, reported at its own line" (ghci ["ghci> 1", "1", "ghci> 1 + 1", "3"])
       [Problem 4 "1 + 1" (OutputDiffers "3" "2")]
   , problems "missing output" (ghci ["ghci> 5"]) [Problem 2 "5" (OutputDiffers "" "5")]

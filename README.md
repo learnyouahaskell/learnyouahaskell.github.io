@@ -131,6 +131,8 @@ You can control how a code block runs by adding a class to it, for example ```` 
 - `.hidden`: run this block, but don't show it on the site. Use it for imports and definitions that readers don't need to see.
 - `.fresh`: start a new GHCi session first. Use it when earlier definitions get in the way, for example after redefining `Maybe`.
 
+A Haskell block with any other class counts as failing, because the class is probably misspelled.
+
 ### Build results
 
 No matter how you build the site, it will end up in the `_site/` directory.

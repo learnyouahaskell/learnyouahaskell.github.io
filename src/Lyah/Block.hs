@@ -10,7 +10,7 @@ module Lyah.Block
     ) where
 
 import Data.Char (isAlpha, isSpace)
-import Data.Maybe (mapMaybe)
+import Data.Maybe (fromMaybe, mapMaybe)
 import Data.Text (Text)
 import qualified Data.Text as T
 
@@ -38,6 +38,7 @@ data Marker
     = NoEval    -- ^ @.no-eval@: don't run
     | Hidden    -- ^ @.hidden@: run, but leave out of the published page
     | Fresh     -- ^ @.fresh@: start a new GHCi session first
+    | Unknown Text  -- ^ any other class, probably a misspelled marker
     deriving (Eq, Show)
 
 markerFromClass :: Text -> Maybe Marker
@@ -51,11 +52,14 @@ parseBlocks = go . zip [1 ..] . T.lines
         | "```" `T.isPrefixOf` l =
             let (body, after) = break (("```" `T.isPrefixOf`) . snd) rest
                 classes = fenceClasses l
-            in [ Block n (mapMaybe markerFromClass classes) (parseBody body) | any isHaskell classes ]
+            in [ Block n (mapMaybe marker classes) (parseBody body) | any isHaskell classes ]
                ++ go (drop 1 after)
         | otherwise = go rest
     -- The book uses `.haskell:hs`, `.haskell:ghci` and `.haskell: .ghci`
     isHaskell c = T.takeWhile (/= ':') c == "haskell"
+    marker c
+        | isHaskell c || c == "ghci" = Nothing
+        | otherwise = Just (fromMaybe (Unknown c) (markerFromClass c))
 
 -- | The classes in @```{.one .two}@
 fenceClasses :: Text -> [Text]
