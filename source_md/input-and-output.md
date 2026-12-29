@@ -698,7 +698,7 @@ capslocker <stdin>: hGetLine: end of file
 ```
 
 As you can see, piping the output of one program (in our case that was *cat*) to the input of another (*capslocker*) is done with the `|` character.
-What we've done is pretty much equivalent to just running *capslocker*, typing our haiku at the terminal and then issuing an end-of-file (that's usually done by pressing Ctrl-D).
+What we've done is pretty much equivalent to just running *capslocker*, typing our haiku at the terminal and then issuing end-of-file (that's usually done by pressing Ctrl-D).
 It's like running *cat haiku.txt* and saying: “Wait, don't print this out to the terminal, tell it to *capslocker* instead!”.
 
 So what we're essentially doing with that use of `forever` is taking the input and transforming it into some output.
@@ -863,7 +863,7 @@ not a palindrome
 Even though we made a program that transforms one big string of input into another, it acts like we made a program that does it line by line.
 That's because Haskell is lazy and it wants to print the first line of the result string, but it can't because it doesn't have the first line of the input yet.
 So as soon as we give it the first line of input, it prints the first line of the output.
-We get out of the program by issuing an end-of-file.
+We get out of the program by issuing end-of-file.
 
 We can also use this program by just piping a file into it.
 Let's say we have this file:
