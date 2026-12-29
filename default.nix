@@ -1,4 +1,4 @@
-# Pinned, so that everyone gets the same GHC and the same GHCi output.
+# A fixed NixOS release and GHC version, so that everyone gets the same GHCi output.
 # To upgrade, change the release and the GHC version, then run `make nix-check-ghci`.
 { pkgs ? import (fetchTarball "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz") {} }:
 
