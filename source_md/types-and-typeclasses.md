@@ -93,7 +93,7 @@ Here's an overview of some common types.
 It's used for whole numbers.
 `7` can be an `Int` but `7.2` cannot.
 `Int` is bounded, which means that it has a minimum and a maximum value.
-Usually on 32-bit machines the maximum possible `Int` is 2147483647 and the minimum is -2147483648.
+The maximum possible `Int` is 9223372036854775807 and the minimum is -9223372036854775808 (older 32-bit machines have a smaller range).
 
 `Integer`{.label .type} stands for, er ... also integer.
 The main difference is that it's not bounded so it can be used to represent really really big numbers.
@@ -351,7 +351,7 @@ ghci> (read "5" :: Float) * 4
 ghci> read "[1,2,3,4]" :: [Int]
 [1,2,3,4]
 ghci> read "(3, 'a')" :: (Int, Char)
-(3, 'a')
+(3,'a')
 ```
 
 And what happens if we ask for the wrong type?
@@ -419,7 +419,7 @@ ghci> succ 'B'
 
 ```{.haskell: .ghci}
 ghci> minBound :: Int
--2147483648
+-9223372036854775808
 ghci> maxBound :: Char
 '\1114111'
 ghci> maxBound :: Bool
@@ -435,7 +435,7 @@ All tuples are also part of `Bounded` if their components are part of `Bounded` 
 
 ```{.haskell: .ghci}
 ghci> maxBound :: (Bool, Int, Char)
-(True,2147483647,'\1114111')
+(True,9223372036854775807,'\1114111')
 ```
 
 `Num`{.label .class} is a numeric typeclass.

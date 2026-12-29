@@ -91,9 +91,9 @@ Here's `applyLog` in action:
 
 ```{.haskell:hs}
 ghci> (3, "Smallish gang.") `applyLog` isBigGang
-(False,"Smallish gang.Compared gang size to 9")
+(False,"Smallish gang.Compared gang size to 9.")
 ghci> (30, "A freaking platoon.") `applyLog` isBigGang
-(True,"A freaking platoon.Compared gang size to 9")
+(True,"A freaking platoon.Compared gang size to 9.")
 ```
 
 The results are similar to before, only now the number of people in the gang had its accompanying log and it got included in the result log.

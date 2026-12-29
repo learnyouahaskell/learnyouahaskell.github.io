@@ -29,7 +29,7 @@ Both the type name and the value constructors have to be capital cased.
 In a similar fashion, we can think of the `Int` type as being defined like this:
 
 ```{.haskell:hs}
-data Int = -2147483648 | -2147483647 | ... | -1 | 0 | 1 | 2 | ... | 2147483647
+data Int = -9223372036854775808 | -9223372036854775807 | ... | -1 | 0 | 1 | 2 | ... | 9223372036854775807
 ```
 
 ![caveman](assets/images/making-our-own-types-and-typeclasses/caveman.png){.left width=220 height=215}
@@ -1049,13 +1049,11 @@ Now, we can write out lists in our list type like so:
 
 ```{.haskell:hs}
 ghci> 3 :-: 4 :-: 5 :-: Empty
-(:-:) 3 ((:-:) 4 ((:-:) 5 Empty))
+3 :-: (4 :-: (5 :-: Empty))
 ghci> let a = 3 :-: 4 :-: 5 :-: Empty
 ghci> 100 :-: a
-(:-:) 100 ((:-:) 3 ((:-:) 4 ((:-:) 5 Empty)))
+100 :-: (3 :-: (4 :-: (5 :-: Empty)))
 ```
-
-When deriving `Show` for our type, Haskell will still display it as if the constructor was a prefix function, hence the parentheses around the operator (remember, `4 + 3` is `(+) 4 3`).
 
 Let's make a function that adds two of our lists together.
 This is how `++` is defined for normal lists:
@@ -1083,7 +1081,7 @@ And let's see if it works ...
 ghci> let a = 3 :-: 4 :-: 5 :-: Empty
 ghci> let b = 6 :-: 7 :-: Empty
 ghci> a .++ b
-(:-:) 3 ((:-:) 4 ((:-:) 5 ((:-:) 6 ((:-:) 7 Empty))))
+3 :-: (4 :-: (5 :-: (6 :-: (7 :-: Empty))))
 ```
 
 Nice.
