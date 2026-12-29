@@ -208,7 +208,7 @@ Just like functors have the `Functor` type class and applicative functors have t
 Wow, who would have thought?
 This is what the type class looks like:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 class Applicative m => Monad m where
     return :: a -> m a
     return = pure
@@ -248,7 +248,7 @@ We won't pay too much attention to it for now because it comes with a default im
 
 Now that we know what the `Monad` type class looks like, let's take a look at how `Maybe` is an instance of `Monad`!
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Monad Maybe where
     Nothing >>= f = Nothing
     Just x >>= f  = f x
@@ -461,7 +461,7 @@ This, in turn, gets fed to `landLeft 2`, resulting in `Just (2,2)`, and so on.
 
 Remember this example from before we introduced failure into Pierre's routine:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 ghci> (0,0) -: landLeft 1 -: landRight 4 -: landLeft (-1) -: landRight (-2)
 (0,2)
 ```
@@ -518,7 +518,7 @@ How unfortunate!
 
 Instead of making functions that ignore their input and just return a predetermined monadic value, we can use the `>>` function, whose default implementation is this:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 (>>) :: (Monad m) => m a -> m b -> m b
 m >> n = m >>= \_ -> n
 ```
@@ -769,7 +769,7 @@ On the other hand, failed pattern matching in `let` expressions results in an er
 When pattern matching fails in a `do` expression, the `fail` function is called.
 It's part of the `MonadFail` type class, and it enables failed pattern matching to result in a failure in the context of the current monad instead of making our program crash.
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 class Monad m => MonadFail m where
     fail :: String -> m a
 ```
@@ -777,7 +777,7 @@ class Monad m => MonadFail m where
 Monads that incorporate a context of possible failure (like `Maybe`) usually implement it.
 For `Maybe`, it's implemented like so:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance MonadFail Maybe where
     fail _ = Nothing
 ```
@@ -828,7 +828,7 @@ When dealing with non-determinism, there are many choices that we can make, so w
 This context of non-determinism translates to monads very nicely.
 Let's go ahead and see what the `Monad` instance for lists looks like:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Monad [] where
     xs >>= f = concat (map f xs)
 ```
@@ -952,7 +952,7 @@ To see how filtering in list comprehensions translates to the list monad, we hav
  The `Alternative` type class is for applicative functors that support a notion of failure (`empty`) and choice (`(<|>)`) that behave analogously to the operations of `Monoid`.
 Here's its definition:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 class Applicative f => Alternative f where
     empty :: f a
     (<|>) :: f a -> f a -> f a
@@ -960,7 +960,7 @@ class Applicative f => Alternative f where
 
 `empty` is analogous to `mempty` from `Monoid`, and `(<|>)` resembles to `<>`, but they aren't the same thing as a `Monoid` instance in general.
  Lists are an instance of `Alternative`, where `empty` is `[]` and `(<|>)` concatenates lists:
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Alternative [] where
     empty = []
     (<|>) = (++)
@@ -1223,7 +1223,7 @@ Wah!
 
 If we take a closer look at the list example, the implementation for `>>=` is:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 xs >>= f = concat (map f xs)
 ```
 

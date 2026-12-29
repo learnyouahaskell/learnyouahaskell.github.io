@@ -83,7 +83,7 @@ We take that single item out of the list and that's our final result!
 
 So here's a sketch of that function:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 import Data.List
 
 solveRPN :: (Num a) => String -> a
@@ -101,7 +101,7 @@ So all that's left now is to implement a folding function that will take a stack
 If the stack is `[4,10]` and the item `"*"`, then it will have to return `[40]`.
 But before that, let's turn our function into [point-free style](higher-order-functions.html#composition) because it has a lot of parentheses that are kind of freaking me out:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 import Data.List
 
 solveRPN :: (Num a) => String -> a

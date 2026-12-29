@@ -46,7 +46,7 @@ ghci> :m + Data.List
 
 If we want to load up the names from several modules inside GHCi, we don't have to do `:m +` several times, we can just load up several modules at once.
 
-```{.haskell:ghci}
+```{.haskell:ghci .no-eval}
 ghci> :m + Data.List Data.Map Data.Set
 ```
 
@@ -1283,7 +1283,7 @@ If we have a file called `Geometry.hs`, then we should name our module `Geometry
 Then, we specify the functions that it exports and after that, we can start writing the functions.
 So we'll start with this.
 
-```{.haskell:ghci}
+```{.haskell:ghci .no-eval}
 module Geometry
 ( sphereVolume
 , sphereArea
@@ -1297,7 +1297,7 @@ module Geometry
 As you can see, we'll be doing areas and volumes for spheres, cubes and cuboids.
 Let's go ahead and define our functions then:
 
-```{.haskell:ghci}
+```{.haskell:ghci .no-eval}
 module Geometry
 ( sphereVolume
 , sphereArea
@@ -1343,7 +1343,7 @@ We can decide to change those functions completely or delete them in a newer ver
 
 To use our module, we just do:
 
-```{.haskell:ghci}
+```{.haskell:ghci .no-eval}
 import Geometry
 ```
 
@@ -1360,7 +1360,7 @@ Here's what the files will contain:
 
 `Sphere.hs`
 
-```{.haskell:ghci}
+```{.haskell:ghci .no-eval}
 module Geometry.Sphere
 ( volume
 , area
@@ -1375,7 +1375,7 @@ area radius = 4 * pi * (radius ^ 2)
 
 `Cuboid.hs`
 
-```{.haskell:ghci}
+```{.haskell:ghci .no-eval}
 module Geometry.Cuboid
 ( volume
 , area
@@ -1393,7 +1393,7 @@ rectangleArea a b = a * b
 
 `Cube.hs`
 
-```{.haskell:ghci}
+```{.haskell:ghci .no-eval}
 module Geometry.Cube
 ( volume
 , area
@@ -1419,7 +1419,7 @@ That's why we do a qualified import and all is well.
 
 So now if we're in a file that's on the same level as the `Geometry` folder, we can do, say:
 
-```{.haskell:ghci}
+```{.haskell:ghci .no-eval}
 import Geometry.Sphere
 ```
 
@@ -1427,7 +1427,7 @@ And then we can call `area` and `volume` and they'll give us the area and volume
 And if we want to juggle two or more of these modules, we have to do qualified imports because they export functions with the same names.
 So we just do something like:
 
-```{.haskell:ghci}
+```{.haskell:ghci .no-eval}
 import qualified Geometry.Sphere as Sphere
 import qualified Geometry.Cuboid as Cuboid
 import qualified Geometry.Cube as Cube

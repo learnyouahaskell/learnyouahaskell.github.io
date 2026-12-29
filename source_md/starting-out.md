@@ -87,7 +87,7 @@ True
 What about doing `5 + "llama"` or `5 == True`?
 Well, if we try the first snippet, we get a big scary error message!
 
-```{.haskell: .ghci}
+```{.haskell: .ghci .no-eval}
 <interactive>:1:1: error: [GHC-39999]
     • No instance for ‘Num String’ arising from the literal ‘5’
     • In the first argument of ‘(+)’, namely ‘5’
@@ -192,7 +192,7 @@ Now navigate to where it's saved and run `ghci` from there.
 Once inside GHCi, do `:l baby`.
 Now that our script is loaded, we can play with the function that we defined.
 
-```{.haskell: .ghci}
+```{.haskell: .ghci .no-eval}
 ghci> :l baby
 [1 of 1] Compiling Main             ( baby.hs, interpreted )
 Ok, one module loaded.
@@ -788,7 +788,7 @@ Instead of surrounding the vectors with square brackets, we use parentheses: `[(
 What if we tried to make a shape like `[(1,2),(8,11,5),(4,5)]`?
 Well, we'd get this error:
 
-```{.haskell: .ghci}
+```{.haskell: .ghci .no-eval}
 <interactive>:1:8: error: [GHC-83865]
     • Couldn't match expected type: (a, b)
                   with actual type: (a0, b0, c0)

@@ -403,7 +403,7 @@ In the case where `b` is `0`, instead of just giving `a` as the result, we use a
 First we use `tell` to report that we're finished and then we use `return` to present `a` as the result of the `do` expression.
 Instead of this `do` expression, we could have also written this:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 Writer (a, ["Finished with " ++ show a])
 ```
 
@@ -448,14 +448,14 @@ That's because lists use `++` for `<>` and using `++` to add something to the en
 
 In our `gcd'` function, the logging is fast because the list appending ends up looking like this:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 a ++ (b ++ (c ++ (d ++ (e ++ f))))
 ```
 
 Lists are a data structure that's constructed from left to right, and this is efficient because we first fully construct the left part of a list and only then add a longer list on the right.
 But if we're not careful, using the `Writer` monad can produce list appending that looks like this:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 ((((a ++ b) ++ c) ++ d) ++ e) ++ f
 ```
 
@@ -514,7 +514,7 @@ f `append` g = \xs -> f (g xs)
 Remember, `f` and `g` are functions that take lists and prepend something to them.
 So, for instance, if `f` is the function `("dog"++)` (just another way of writing `\xs -> "dog" ++ xs`) and `g` the function `("meat"++)`, then ``f `append` g`` makes a new function that's equivalent to the following:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 \xs -> "dog" ++ ("meat" ++ xs)
 ```
 
@@ -605,7 +605,7 @@ So if we apply `finalCountDown` to `100`, the string `"100"` will come last in t
 
 Anyway, if you load this function in GHCi and apply it to a big number, like `500000`, you'll see that it quickly starts counting from `0` onwards:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 ghci> mapM_ putStrLn . fromDiffList . snd . runWriter $ finalCountDown 500000
 0
 1
@@ -626,7 +626,7 @@ finalCountDown x = do
 
 And then tell GHCi to start counting:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 ghci> mapM_ putStrLn . snd . runWriter $ finalCountDown 500000
 ```
 
@@ -674,7 +674,7 @@ The context for functions is that that value is not present yet and that we have
 Because we're already acquainted with how functions work as functors and applicative functors, let's dive right in and see what their `Monad` instance looks like.
 It's located in `Control.Monad.Instances` and it goes a little something like this:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Monad ((->) r) where
     return x = \_ -> x
     h >>= f = \w -> f (h w) w
@@ -777,7 +777,7 @@ So, to help us understand this concept of stateful computations better, let's go
 We'll say that a stateful computation is a function that takes some state and returns a value along with some new state.
 That function would have the following type:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 s -> (a,s)
 ```
 
@@ -1110,7 +1110,7 @@ This is pretty much just an enhanced `Maybe`, so it makes sense for it to be a m
 
 Its `Monad` instance is similar to that of `Maybe`:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 instance Monad (Either e) where
     return x = Right x
     Right x >>= f = f x
@@ -1479,7 +1479,7 @@ A very cool Haskell trick is using `filterM` to get the powerset of a list (if w
 The powerset of some set is a set of all subsets of that set.
 So if we have a set like `[1,2,3]`, its powerset would include the following sets:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 [1,2,3]
 [1,2]
 [1,3]
@@ -1584,7 +1584,7 @@ We implemented our RPN calculator by taking a string like `"1 3 + 2 *"`, breakin
 
 This was the main body of our function:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 import Data.List
 
 solveRPN :: String -> Double
@@ -1735,6 +1735,17 @@ We don't have to use a `foldM` over a `foldr` or anything because the `<=<` func
 When we were getting to know the list monad in the [previous chapter](a-fistful-of-monads.html#the-list-monad), we used it to figure out if a knight can go from one position on a chessboard to another in exactly three moves.
 We had a function called `moveKnight` which took the knight's position on the board and returned all the possible moves that he can make next.
 Then, to generate all the possible positions that he can have after taking three moves, we made the following function:
+
+```{.haskell:hs .hidden}
+type KnightPos = (Int,Int)
+
+moveKnight :: KnightPos -> [KnightPos]
+moveKnight (c,r) = filter onBoard
+    [(c+2,r-1),(c+2,r+1),(c-2,r-1),(c-2,r+1)
+    ,(c+1,r-2),(c+1,r+2),(c-1,r-2),(c-1,r+2)
+    ]
+    where onBoard (c,r) = c `elem` [1..8] && r `elem` [1..8]
+```
 
 ```{.haskell:hs}
 in3 start = return start >>= moveKnight >>= moveKnight >>= moveKnight

@@ -63,7 +63,7 @@ Linking helloworld ...
 Okay!
 With any luck, you got something like this and now you can run your program by doing `./helloworld`.
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 $ ./helloworld
 hello, world
 ```
@@ -147,7 +147,7 @@ When we do `name <- getLine`, `name` is just a normal string, because it represe
 We can have a really complicated function that, say, takes your name (a normal string) as a parameter and tells you your fortune and your whole life's future based on your name.
 We can do this:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 main = do
     putStrLn "Hello, what's your name?"
     name <- getLine
@@ -159,7 +159,7 @@ and `tellFortune` (or any of the functions it passes `name` to) doesn't have to 
 Take a look at this piece of code.
 Is it valid?
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 nameTag = "Hello, my name is " ++ getLine
 ```
 
@@ -290,7 +290,7 @@ Let's first take a look at what happens under the `else` clause.
 Because, we have to have exactly one I/O action after the `else`, we use a `do` block to glue together two I/O actions into one.
 You could also write that part out as:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 else (do
     putStrLn $ reverseWords line
     main)
@@ -419,7 +419,7 @@ main = do   print True
             print [3,4,3]
 ```
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 $ runhaskell print_test.hs
 True
 2
@@ -952,7 +952,7 @@ type FilePath = String
 
 `IOMode` is a type that's defined like this:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 data IOMode = ReadMode | WriteMode | AppendMode | ReadWriteMode
 ```
 
@@ -1329,7 +1329,7 @@ It's going to be a simple association list that has command line arguments as ke
 All these functions will be of type `[String] -> IO ()`.
 They're going to take the argument list as a parameter and return an I/O action that does the viewing, adding, deleting, etc.
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 import System.Environment
 import System.Directory
 import System.IO
@@ -1344,7 +1344,7 @@ dispatch =  [ ("add", add)
 
 We have yet to define `main`, `add`, `view` and `remove`, so let's start with `main`:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 main = do
     (command:args) <- getArgs
     let (Just action) = lookup command dispatch
@@ -2250,7 +2250,7 @@ For instance, you can do `ioError $ userError "remote computer unplugged!"`, alt
 
 So you could have a handler that looks something like this:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 handler :: IOError -> IO ()
 handler e
     | isDoesNotExistError e = putStrLn "The file doesn't exist!"
@@ -2299,7 +2299,7 @@ Using `case` expressions is commonly used when you want to pattern match against
 You don't have to use one handler to `catch` exceptions in your whole I/O part.
 You can just cover certain parts of your I/O code with `catch` or you can cover several of them with `catch` and use different handlers for them, like so:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 main = do toTry `catch` handler1
           thenTryThis `catch` handler2
           launchRockets

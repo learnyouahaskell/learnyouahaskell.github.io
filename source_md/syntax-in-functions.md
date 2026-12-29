@@ -77,7 +77,7 @@ charName 'c' = "Cecil"
 
 and then try to call it with an input that we didn't expect, this is what happens:
 
-```{.haskell: .ghci}
+```{.haskell: .ghci .no-eval}
 ghci> charName 'a'
 "Albert"
 ghci> charName 'b'
@@ -421,7 +421,7 @@ If you want several patterns of one function to access some shared name, you hav
 You can also use `where` bindings to **pattern match**!
 We could have rewritten the `where` block of our previous function as:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 ...
     where density = mass / volume
           (air, water) = (1.2, 1000.0)
@@ -546,7 +546,7 @@ However, we could use a `let in` binding in a predicate and the names defined wo
 The `in` part can also be omitted when defining functions and constants directly in GHCi.
 If we do that, then the names will be visible throughout the entire interactive session.
 
-```{.haskell:ghci}
+```{.haskell:ghci .no-eval}
 ghci> let zoot x y z = x * y + z
 ghci> zoot 3 9 2
 29
@@ -598,7 +598,7 @@ head' xs = case xs of [] -> error "No head for empty lists!"
 
 As you can see, the syntax for case expressions is pretty simple:
 
-```{.haskell:hs}
+```{.haskell:hs .no-eval}
 case expression of pattern -> result
                    pattern -> result
                    pattern -> result
