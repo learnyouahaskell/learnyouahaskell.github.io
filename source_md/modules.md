@@ -402,7 +402,7 @@ ghci> find (>4) [1,2,3,4,5,6]
 Just 5
 ghci> find (>9) [1,2,3,4,5,6]
 Nothing
-ghci> :t find
+ghci> :t +d find
 find :: (a -> Bool) -> [a] -> Maybe a
 ```
 
@@ -425,7 +425,7 @@ If that element isn't in our list, it returns a `Nothing`.
 
 ```{.haskell:ghci}
 ghci> :t elemIndex
-elemIndex :: (Eq a) => a -> [a] -> Maybe Int
+elemIndex :: Eq a => a -> [a] -> Maybe Int
 ghci> 4 `elemIndex` [1,2,3,4,5,6]
 Just 3
 ghci> 10 `elemIndex` [1,2,3,4,5,6]

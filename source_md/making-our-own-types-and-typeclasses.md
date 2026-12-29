@@ -384,9 +384,9 @@ Just "Haha"
 ghci> Just 84
 Just 84
 ghci> :t Just "Haha"
-Just "Haha" :: Maybe [Char]
+Just "Haha" :: Maybe String
 ghci> :t Just 84
-Just 84 :: (Num t) => Maybe t
+Just 84 :: Num a => Maybe a
 ghci> :t Nothing
 Nothing :: Maybe a
 ghci> Just 10 :: Maybe Double
@@ -394,7 +394,7 @@ Just 10.0
 ```
 
 Type parameters are useful because we can make different types with them depending on what kind of types we want contained in our data type.
-When we do `:t Just "Haha"`, the type inference engine figures it out to be of the type `Maybe [Char]`, because if the `a` in the `Just a` is a string, then the `a` in `Maybe a` must also be a string.
+When we do `:t Just "Haha"`, the type inference engine figures it out to be of the type `Maybe String`, because if the `a` in the `Just a` is a string, then the `a` in `Maybe a` must also be a string.
 
 Notice that the type of `Nothing` is `Maybe a`.
 Its type is polymorphic.
@@ -458,9 +458,9 @@ ghci> tellCar (Car "Ford" "Mustang" 1967)
 ghci> tellCar (Car "Ford" "Mustang" "nineteen sixty seven")
 "This Ford Mustang was made in \"nineteen sixty seven\""
 ghci> :t Car "Ford" "Mustang" 1967
-Car "Ford" "Mustang" 1967 :: (Num t) => Car [Char] [Char] t
+Car "Ford" "Mustang" 1967 :: Num c => Car String String c
 ghci> :t Car "Ford" "Mustang" "nineteen sixty seven"
-Car "Ford" "Mustang" "nineteen sixty seven" :: Car [Char] [Char] [Char]
+Car "Ford" "Mustang" "nineteen sixty seven" :: Car String String String
 ```
 
 ![meekrat](assets/images/making-our-own-types-and-typeclasses/meekrat.png){.right width=150 height=267}
@@ -1531,7 +1531,7 @@ False
 ghci> yesno [0,0,0]
 True
 ghci> :t yesno
-yesno :: (YesNo a) => a -> Bool
+yesno :: YesNo a => a -> Bool
 ```
 
 Right, it works!

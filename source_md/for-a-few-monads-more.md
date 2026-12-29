@@ -1082,9 +1082,9 @@ For instance:
 
 ```{.haskell:hs}
 ghci> :t Right 4
-Right 4 :: (Num t) => Either a t
+Right 4 :: Num b => Either a b
 ghci> :t Left "out of cheese error"
-Left "out of cheese error" :: Either [Char] b
+Left "out of cheese error" :: Either String b
 ```
 
 This is pretty much just an enhanced `Maybe`, so it makes sense for it to be a monad, because it can also be viewed as a value with an added context of possible failure, only now there's a value attached when there's an error as well.
