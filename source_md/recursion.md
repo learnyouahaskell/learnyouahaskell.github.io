@@ -5,7 +5,7 @@ title: "Recursion"
 
 ## Hello recursion! {#hello-recursion}
 
-![Russian nesting dolls, one opened to reveal another inside](assets/images/recursion/recursion.png){.left width=250 height=179}
+![Russian nesting dolls, one opened to reveal another inside](assets/images/recursion/recursion.png "SOVIET RUSSIA"){.left width=250 height=179}
 
 We mention recursion briefly in the previous chapter.
 In this chapter, we'll take a closer look at recursion, why it's important to Haskell and how we can work out very concise and elegant solutions to problems by thinking recursively.

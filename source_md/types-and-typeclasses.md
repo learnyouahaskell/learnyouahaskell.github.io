@@ -5,7 +5,7 @@ title: "Types and Typeclasses"
 
 ## Believe the type {#believe-the-type}
 
-![A cow with a tag reading cow](assets/images/types-and-typeclasses/cow.png){.left width=180 height=127}
+![A cow with a tag reading cow](assets/images/types-and-typeclasses/cow.png "moo"){.left width=180 height=127}
 
 Previously we mentioned that Haskell has a static type system.
 The type of every expression is known at compile time, which leads to safer code.

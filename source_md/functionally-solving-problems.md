@@ -55,7 +55,7 @@ So it will probably be something like `solveRPN :: (Num a) => String -> a`.
 In Haskell, a function's type declaration tells us a whole lot about the function, due to the very strong type system.
 :::
 
-![A pocket calculator with the word BOOBIES spelled out on its display](assets/images/functionally-solving-problems/calculator.png){.left width=220 height=190}
+![A pocket calculator with the word BOOBIES spelled out on its display](assets/images/functionally-solving-problems/calculator.png "HA HA HA"){.left width=220 height=190}
 
 Cool.
 When implementing a solution to a problem in Haskell, it's also good to think back on how you did it by hand and maybe try to see if you can gain any insight from that.
@@ -438,7 +438,7 @@ roadStep (pathA, pathB) (Section a b c) =
     in  (newPathToA, newPathToB)
 ```
 
-![A laughing man in a hat driving a small orange car](assets/images/functionally-solving-problems/guycar.png){.right width=420 height=381}
+![A laughing man in a hat driving a small orange car](assets/images/functionally-solving-problems/guycar.png "this is you"){.right width=420 height=381}
 
 What's going on here?
 First, calculate the optimal price on road A based on the best so far on A and we do the same for B.

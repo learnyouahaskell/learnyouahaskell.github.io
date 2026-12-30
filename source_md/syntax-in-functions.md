@@ -5,7 +5,7 @@ title: "Syntax in Functions"
 
 ## Pattern matching {#pattern-matching}
 
-![A golfer in a matching diamond-patterned cap, vest and socks, standing by a golf bag](assets/images/syntax-in-functions/pattern.png){.right width=162 height=250}
+![A golfer in a matching diamond-patterned cap, vest and socks, standing by a golf bag](assets/images/syntax-in-functions/pattern.png "four!"){.right width=162 height=250}
 
 This chapter will cover some of Haskell's cool syntactic constructs and we'll start with pattern matching.
 Pattern matching consists of specifying patterns to which some data should conform and then checking to see if it does and deconstructing the data according to those patterns.
@@ -471,7 +471,7 @@ cylinder r h =
     in  sideArea + 2 * topArea
 ```
 
-![George Harrison of the Beatles, laughing, a nod to the song Let It Be](assets/images/syntax-in-functions/letitbe.png){.right width=215 height=240}
+![George Harrison of the Beatles, laughing, a nod to the song Let It Be](assets/images/syntax-in-functions/letitbe.png "let it be"){.right width=215 height=240}
 
 The form is `let <bindings> in <expression>`.
 The names that you define in the `let` part are accessible to the expression after the `in` part.

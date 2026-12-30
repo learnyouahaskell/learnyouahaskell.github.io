@@ -20,7 +20,7 @@ We'll also take a look at monoids, which are sort of like socks.
 
 ## Functors redux {#functors-redux}
 
-![A frog holding out a diamond on its long tongue](assets/images/functors-applicative-functors-and-monoids/frogtor.png){.right width=369 height=243}
+![A frog holding out a diamond on its long tongue](assets/images/functors-applicative-functors-and-monoids/frogtor.png "frogs dont even need money"){.right width=369 height=243}
 
 We've already talked about functors in [their own little section](making-our-own-types-and-typeclasses.html#the-functor-typeclass).
 If you haven't read it yet, you should probably give it a glance right now, or maybe later when you have more time.
@@ -92,7 +92,7 @@ main = do line <- fmap reverse getLine
           putStrLn $ "Yes, you really said" ++ line ++ " backwards!"
 ```
 
-![A flying saucer shining a green beam downward](assets/images/functors-applicative-functors-and-monoids/alien.png){.left width=262 height=212}
+![A flying saucer shining a green beam downward](assets/images/functors-applicative-functors-and-monoids/alien.png "w00ooOoooOO"){.left width=262 height=212}
 
 Just like when we `fmap` `reverse` over `Just "blah"` to get `Just "halb"`, we can `fmap` `reverse` over `getLine`.
 `getLine` is an I/O action that has a type of `IO String` and mapping `reverse` over it gives us an I/O action that will go out into the real world and get a line and then apply `reverse` to its result.
@@ -210,7 +210,7 @@ The fact that `fmap` is function composition when used on functions isn't so ter
 It also bends our minds a bit and let us see how things that act more like computations than boxes (`IO` and `(->) r`) can be functors.
 The function being mapped over a computation results in the same computation but the result of that computation is modified with the function.
 
-![A mustached strongman lifting a barbell over his head](assets/images/functors-applicative-functors-and-monoids/lifter.png){.right width=443 height=450}
+![A mustached strongman lifting a barbell over his head](assets/images/functors-applicative-functors-and-monoids/lifter.png "lifting a function is easier than lifting a million pounds"){.right width=443 height=450}
 
 Before we go on to the rules that `fmap` should follow, let's think about the type of `fmap` once more.
 Its type is `fmap :: (a -> b) -> f a -> f b`.
@@ -312,7 +312,7 @@ So now we know that if we map `id` over a `Maybe` value with a `Just` value cons
 Seeing that mapping `id` over a `Nothing` value returns the same value is trivial.
 So from these two equations in the implementation for `fmap`, we see that the law `fmap id = id` holds.
 
-![A blindfolded Lady Justice holding scales and a sword](assets/images/functors-applicative-functors-and-monoids/justice.png){.left width=345 height=428}
+![A blindfolded Lady Justice holding scales and a sword](assets/images/functors-applicative-functors-and-monoids/justice.png "justice is blind, but so is my dog"){.left width=345 height=428}
 
 **The second law says that composing two functions and then mapping the resulting function over a functor should be the same as first mapping one function over the functor and then mapping the other one.**
 Formally written, that means that `fmap (f . g) = fmap f . fmap g`{.label .law}.
@@ -427,7 +427,7 @@ This is what happens with composition.
 
 ## Applicative functors {#applicative-functors}
 
-![A gift box wrapped in blue paper with lambda symbols and tied with a red ribbon](assets/images/functors-applicative-functors-and-monoids/present.png){.right width=302 height=284}
+![A gift box wrapped in blue paper with lambda symbols and tied with a red ribbon](assets/images/functors-applicative-functors-and-monoids/present.png "disregard this analogy"){.right width=302 height=284}
 
 In this section, we'll take a look at applicative functors, which are beefed up functors, represented in Haskell by the `Applicative` typeclass, found in the `Control.Applicative` module.
 
@@ -574,7 +574,7 @@ ghci> pure (+) <*> Nothing <*> Just 5
 Nothing
 ```
 
-![A smiling pink whale spouting water](assets/images/functors-applicative-functors-and-monoids/whale.png){.right width=214 height=177}
+![A smiling pink whale spouting water](assets/images/functors-applicative-functors-and-monoids/whale.png "whaale"){.right width=214 height=177}
 
 What's going on here?
 Let's take a look, step by step.
@@ -748,7 +748,7 @@ instance Applicative IO where
         return (f x)
 ```
 
-![A knight in full armor riding a tiny horse, holding its red reins](assets/images/functors-applicative-functors-and-monoids/knight.png){.left width=195 height=458}
+![A knight in full armor riding a tiny horse, holding its red reins](assets/images/functors-applicative-functors-and-monoids/knight.png "ahahahah!"){.left width=195 height=458}
 
 Since `pure` is all about putting a value in a minimal context that still holds it as its result, it makes sense that `pure` is just `return`, because `return` does exactly that; it makes an I/O action that doesn't do anything, it just yields some value as its result, but it doesn't really do any I/O operations like printing to the terminal or reading from a file.
 
@@ -848,7 +848,7 @@ ghci> (\x y z -> [x,y,z]) <$> (+3) <*> (*2) <*> (/2) $ 5
 [8.0,10.0,2.5]
 ```
 
-![An electric bass guitar](assets/images/functors-applicative-functors-and-monoids/jazzb.png){.right width=400px height=230px}
+![An electric bass guitar](assets/images/functors-applicative-functors-and-monoids/jazzb.png "SLAP"){.right width=400px height=230px}
 
 Same here.
 We create a function that will call the function `\x y z -> [x,y,z]` with the eventual results from `(+3)`, `(*2)` and `(/2)`.
@@ -1121,7 +1121,7 @@ Just by using `<$>` and `<*>` we can use normal functions to uniformly operate o
 
 ## The newtype keyword {#the-newtype-keyword}
 
-![A stone moai head from Easter Island](assets/images/functors-applicative-functors-and-monoids/maoi.png){.left width=107 height=202}
+![A stone moai head from Easter Island](assets/images/functors-applicative-functors-and-monoids/maoi.png "why so serious?"){.left width=107 height=202}
 
 So far, we've learned how to make our own algebraic data types by using the `data` keyword.
 We've also learned how to give existing types synonyms with the `type` keyword.
@@ -1254,7 +1254,7 @@ All the type parameters add up because the `Maybe` takes the place of `f` in the
 fmap :: (a -> b) -> Maybe a -> Maybe b
 ```
 
-![An erupting volcano with a skull shape on its side](assets/images/functors-applicative-functors-and-monoids/krakatoa.png){.right width=322px height=280px}
+![An erupting volcano with a skull shape on its side](assets/images/functors-applicative-functors-and-monoids/krakatoa.png "wow, very evil"){.right width=322px height=280px}
 
 Isn't that just peachy?
 Now what if we wanted to make the tuple an instance of `Functor` in such a way that when we `fmap` a function over a tuple, it gets applied to the first component of the tuple?
@@ -1366,7 +1366,7 @@ ghci> helloMe undefined
 "hello"
 ```
 
-![A green shamrock](assets/images/functors-applicative-functors-and-monoids/shamrock.png){.right width=184 height=230}
+![A green shamrock](assets/images/functors-applicative-functors-and-monoids/shamrock.png "top of the mornin to ya!!!"){.right width=184 height=230}
 
 It worked!
 Hmmm, why is that?
@@ -1503,7 +1503,7 @@ class Semigroup m => Monoid m where
     mconcat = foldr (<>) mempty
 ```
 
-![A pink balloon animal dog](assets/images/functors-applicative-functors-and-monoids/balloondog.png){.right width=260 height=326}
+![A pink balloon animal dog](assets/images/functors-applicative-functors-and-monoids/balloondog.png "woof dee do!!!"){.right width=260 height=326}
 
 Let's take some time and get properly acquainted with it.
 
@@ -1580,7 +1580,7 @@ ghci> mempty :: [a]
 []
 ```
 
-![A round blue-green alien face with a smug expression](assets/images/functors-applicative-functors-and-monoids/smug.png){.left width=157 height=144}
+![A round blue-green alien face with a smug expression](assets/images/functors-applicative-functors-and-monoids/smug.png "smug as hell"){.left width=157 height=144}
 
 Notice that in the last line, we had to write an explicit type annotation, because if we just did `mempty`, GHCi wouldn't know which instance to use, so we had to say we want the list instance.
 We were able to use the general type of `[a]` (as opposed to specifying `[Int]` or `[String]`) because the empty list can act as if it contains any type.
@@ -1781,7 +1781,7 @@ instance Monoid Ordering where
     mempty = EQ
 ```
 
-![A grinning bear in a pizza delivery cap, holding up pizza boxes](assets/images/functors-applicative-functors-and-monoids/bear.png){.right width=330 height=339}
+![A grinning bear in a pizza delivery cap, holding up pizza boxes](assets/images/functors-applicative-functors-and-monoids/bear.png "did anyone ORDER pizza?!?! I can't BEAR these puns!"){.right width=330 height=339}
 
 The instance is set up like this: when we `<>` two `Ordering` values, the one on the left is kept, unless the value on the left is `EQ`, in which case the right one is the result.
 The identity is `EQ`.
@@ -2048,7 +2048,7 @@ instance F.Foldable Tree where
                              F.foldMap f r
 ```
 
-![An accordion](assets/images/functors-applicative-functors-and-monoids/accordion.png){.right width=366 height=280}
+![An accordion](assets/images/functors-applicative-functors-and-monoids/accordion.png "find the visual pun or whatever"){.right width=366 height=280}
 
 We think like this: if we are provided with a function that takes an element of our tree and returns a monoid value, how do we reduce our whole tree down to one single monoid value?
 When we were doing `fmap` over our tree, we applied the function that we were mapping to a node and then we recursively mapped the function over the left subtree as well as the right one.

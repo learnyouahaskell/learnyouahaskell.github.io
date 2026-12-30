@@ -3,7 +3,7 @@ chapter: 13
 title: "For a Few Monads More"
 ---
 
-![Blondie from The Good, the Bad and the Ugly, squinting in a hat and a poncho decorated with lambdas, arrows and other small designs](assets/images/for-a-few-monads-more/clint.png){.right width=189 height=400}
+![Blondie from The Good, the Bad and the Ugly, squinting in a hat and a poncho decorated with lambdas, arrows and other small designs](assets/images/for-a-few-monads-more/clint.png "there are two kinds of people in the world, my friend. those who learn them a haskell and those who have the job of coding java"){.right width=189 height=400}
 
 We've seen how monads can be used to take values with contexts and apply them to functions and how using `>>=` or `do` notation allows us to focus on the values themselves while the context gets handled for us.
 
@@ -57,7 +57,7 @@ ghci> isBigGang 30
 (True,"Compared gang size to 9.")
 ```
 
-![Tuco from The Good, the Bad and the Ugly, scowling, with messy black hair, a mustache and stubble](assets/images/for-a-few-monads-more/tuco.png){.left width=196 height=280}
+![Tuco from The Good, the Bad and the Ugly, scowling, with messy black hair, a mustache and stubble](assets/images/for-a-few-monads-more/tuco.png "when you have to poop, poop, don't talk"){.left width=196 height=280}
 
 So far so good.
 `isBigGang` takes a normal value and returns a value with a context.
@@ -235,7 +235,7 @@ instance (Monoid w) => Monad (Writer w) where
     (Writer (x,v)) >>= f = let (Writer (y, v')) = f x in Writer (y, v <> v')
 ```
 
-![Angel Eyes from The Good, the Bad and the Ugly, narrow-eyed, with a thin mustache and a wide-brimmed black hat](assets/images/for-a-few-monads-more/angeleyes.png){.right width=383 height=248}
+![Angel Eyes from The Good, the Bad and the Ugly, narrow-eyed, with a thin mustache and a wide-brimmed black hat](assets/images/for-a-few-monads-more/angeleyes.png "when you have to poop, poop, don't talk"){.right width=383 height=248}
 
 First off, let's examine `>>=`.
 Its implementation is essentially the same as `applyLog`, only now that our tuple is wrapped in the `Writer` `newtype`, we have to unwrap it when pattern matching.
@@ -630,7 +630,7 @@ Enjoy!
 
 ## Reader? Ugh, not this joke again. {#reader}
 
-![A long-barreled revolver](assets/images/for-a-few-monads-more/revolver.png){.left width=280 height=106}
+![A long-barreled revolver](assets/images/for-a-few-monads-more/revolver.png "bang youre dead"){.left width=280 height=106}
 
 In the [chapter about applicatives](functors-applicative-functors-and-monoids.html), we saw that the function type, `(->) r` is an instance of `Functor`.
 Mapping a function `f` over a function `g` will make a function that takes the same thing as `g`, applies `g` to it and then applies `f` to that result.
@@ -732,7 +732,7 @@ So if we have a lot of functions that are all just missing one parameter and the
 
 ## Tasteful stateful computations {#state}
 
-![A green map outline of Texas](assets/images/for-a-few-monads-more/texas.png){.left width=244 height=230}
+![A green map outline of Texas](assets/images/for-a-few-monads-more/texas.png "don't jest with texas"){.left width=244 height=230}
 
 Haskell is a pure language and because of that, our programs are made of functions that can't change any global state or variables, they can only do some computations and return them results.
 This restriction actually makes it easier to think about our programs, as it frees us from worrying what every variable's value is at some point in time.
@@ -878,7 +878,7 @@ That's why we just make a lambda `\s -> (x,s)`.
 We always present `x` as the result of the stateful computation and the state is kept unchanged, because `return` has to put a value in a minimal context.
 So `return` will make a stateful computation that presents a certain value as the result and keeps the state unchanged.
 
-![A star-shaped Texas sheriff badge](assets/images/for-a-few-monads-more/badge.png){.right width=182 height=160}
+![A star-shaped Texas sheriff badge](assets/images/for-a-few-monads-more/badge.png "im a cop"){.right width=182 height=160}
 
 What about `>>=`?
 Well, the result of feeding a stateful computation to a function with `>>=` has to be a stateful computation, right?
@@ -1133,7 +1133,7 @@ Let's see what they are then!
 
 ### liftM and friends 
 
-![A sly-looking yellow wolf sitting down](assets/images/for-a-few-monads-more/wolf.png){.right width=394 height=222}
+![A sly-looking yellow wolf sitting down](assets/images/for-a-few-monads-more/wolf.png "im a cop too"){.right width=394 height=222}
 
 When we started our journey to the top of Monad Mountain, we first looked at functors, which are for things that can be mapped over.
 Then, we learned about improved functors called applicative functors, which allowed us to apply normal functions between several applicative values as well as to take a normal value and put it in some default context.
@@ -1361,7 +1361,7 @@ joinedMaybes = do
     m
 ```
 
-![A tipi painted with animals, one resembling a Star Wars walker, above a band of Haskell symbols: >>= \\ ->](assets/images/for-a-few-monads-more/tipi.png){.right width=253 height=379}
+![A tipi painted with animals, one resembling a Star Wars walker, above a band of Haskell symbols: >>= \\ ->](assets/images/for-a-few-monads-more/tipi.png "im a cop too as well also"){.right width=253 height=379}
 
 Perhaps the most interesting thing about `join` is that for every monad, feeding a monadic value to a function with `>>=` is the same thing as just mapping that function over the value and then using `join` to flatten the resulting nested monadic value!
 In other words, `m >>= f` is always the same thing as `join (fmap f m)`!
@@ -1554,7 +1554,7 @@ Folding with a binary function that returns a `Writer` value is cool as well bec
 
 ### Making a safe RPN calculator 
 
-![An old gold prospector happily holding a pan with a gold nugget in it](assets/images/for-a-few-monads-more/miner.png){.left width=280 height=396}
+![An old gold prospector happily holding a pan with a gold nugget in it](assets/images/for-a-few-monads-more/miner.png "i've found yellow!"){.left width=280 height=396}
 
 When we were solving the problem of [implementing an RPN calculator](http://learnyouahaskell.com/reverse-polish-notation-calculator), we noted that it worked fine as long as the input that it got made sense.
 But if something went wrong, it caused our whole program to crash.
@@ -1752,7 +1752,7 @@ canReachIn x start end = end `elem` inMany x start
 
 ## Making monads {#making-monads}
 
-![A rocky desert mesa](assets/images/for-a-few-monads-more/spearhead.png){.center width=780 height=244}
+![A rocky desert mesa](assets/images/for-a-few-monads-more/spearhead.png "kewl"){.center width=780 height=244}
 
 In this section, we're going to look at an example of how a type gets made, identified as a monad and then given the appropriate `Monad` instance.
 We don't usually set out to make a monad with the sole purpose of making a monad.
@@ -1896,7 +1896,7 @@ instance Monad Prob where
     fail _ = Prob []
 ```
 
-![A cowboy riding a horse, seen from behind](assets/images/for-a-few-monads-more/ride.png){.right width=177 height=406}
+![A cowboy riding a horse, seen from behind](assets/images/for-a-few-monads-more/ride.png "ride em cowboy"){.right width=177 height=406}
 
 Because we already did all the hard work, the instance is very simple.
 We also defined the `fail` function, which is the same as it is for lists, so if there's a pattern match failure in a `do` expression, a failure occurs within the context of a probability list.

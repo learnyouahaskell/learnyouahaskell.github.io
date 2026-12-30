@@ -8,7 +8,7 @@ Then, we took that concept one step further by introducing applicative functors,
 
 In this chapter, we'll learn about monads, which are just beefed up applicative functors, much like applicative functors are only beefed up functors.
 
-![A blocky pink pig wearing dark sunglasses](assets/images/a-fistful-of-monads/smugpig.png){.right width=307 height=168}
+![A blocky pink pig wearing dark sunglasses](assets/images/a-fistful-of-monads/smugpig.png "more cool than u"){.right width=307 height=168}
 
 When we started off with functors, we saw that it's possible to map functions over various data types.
 We saw that for this purpose, the `Functor` type class was introduced and it had us asking the question: when we have a function of type `a -> b` and some data type `f a`, how do we map that function over the data type to end up with `f b`?
@@ -76,7 +76,7 @@ But when we're dealing with values that come with certain contexts, it takes a b
 
 ## Getting our feet wet with Maybe {#getting-our-feet-wet-with-maybe}
 
-![A golden statue of a laughing, round-bellied Buddha](assets/images/a-fistful-of-monads/buddha.png){.left width=302 height=387}
+![A golden statue of a laughing, round-bellied Buddha](assets/images/a-fistful-of-monads/buddha.png "monads, grasshoppa"){.left width=302 height=387}
 
 Now that we have a vague idea of what monads are about, let's see if we can make that idea a bit less vague.
 
@@ -218,7 +218,7 @@ class Applicative m => Monad m where
     x >> y = x >>= \_ -> y
 ```
 
-![An excited blond child with huge sparkling eyes, running](assets/images/a-fistful-of-monads/kid.png){.right width=363 height=451}
+![An excited blond child with huge sparkling eyes, running](assets/images/a-fistful-of-monads/kid.png "this is you on monads"){.right width=363 height=451}
 
 In order to make a `Monad` instance, we first need an `Applicative` instance, just like `Applicative` itself needs `Functor`.
 
@@ -237,7 +237,7 @@ Just a reminder: `return` is nothing like the `return` that's in most other lang
 It doesn't end function execution or anything, it just takes a normal value and puts it in a context.
 :::
 
-![A yellow turtle with a long neck, a green shell and a blue necktie](assets/images/a-fistful-of-monads/tur2.png){.left width=169 height=145}
+![A yellow turtle with a long neck, a green shell and a blue necktie](assets/images/a-fistful-of-monads/tur2.png "hmmm yaes"){.left width=169 height=145}
 
 The next function is `>>=`, or bind.
 It's like function application, only instead of taking a normal value and feeding it to a normal function, it takes a monadic value (that is, a value with a context) and feeds it to a function that takes a normal value but returns a monadic value.
@@ -278,7 +278,7 @@ And we still didn't lose the context of our `Maybe` value, because when it's `No
 
 ## Walk the line {#walk-the-line}
 
-![A man in a beret and striped shirt walking a tightrope with a balancing pole, with birds perched on the pole](assets/images/a-fistful-of-monads/pierre.png){.left width=374 height=405}
+![A man in a beret and striped shirt walking a tightrope with a balancing pole, with birds perched on the pole](assets/images/a-fistful-of-monads/pierre.png "pierre"){.left width=374 height=405}
 
 Now that we know how to feed a `Maybe a` value to a function of type `a -> Maybe b` while taking into account the context of possible failure, let's see how we can use `>>=` repeatedly to handle computations of several `Maybe a` values.
 
@@ -473,7 +473,7 @@ ghci> return (0,0) >>= landLeft 1 >>= landRight 4 >>= landLeft (-1) >>= landRigh
 Nothing
 ```
 
-![A discarded banana peel](assets/images/a-fistful-of-monads/banana.png){.right width=262 height=130}
+![A discarded banana peel](assets/images/a-fistful-of-monads/banana.png "iama banana"){.right width=262 height=130}
 
 Awesome.
 The final result represents failure, which is what we expected.
@@ -560,7 +560,7 @@ routine = case landLeft 1 (0,0) of
             Just pole3 -> landLeft 1 pole3
 ```
 
-![A centaur with a black cowboy hat and a big mustache, holding a rifle](assets/images/a-fistful-of-monads/centaur.png){.right width=297 height=331}
+![A centaur with a black cowboy hat and a big mustache, holding a rifle](assets/images/a-fistful-of-monads/centaur.png "john joe glanton"){.right width=297 height=331}
 
 We land a bird on the left and then we examine the possibility of failure and the possibility of success.
 In the case of failure, we return a `Nothing`.
@@ -648,7 +648,7 @@ foo = do
     Just (show x ++ y)
 ```
 
-![A colorful owl in a small red cap, perched on a branch](assets/images/a-fistful-of-monads/owld.png){.right width=269 height=348}
+![A colorful owl in a small red cap, perched on a branch](assets/images/a-fistful-of-monads/owld.png "90s owl"){.right width=269 height=348}
 
 It would seem as though we've gained the ability to temporarily extract things from `Maybe` values without having to check if the `Maybe` values are `Just` values or `Nothing` values at every step.
 How cool!
@@ -1044,7 +1044,7 @@ We want to find out if the knight can reach a certain position in three moves.
 We'll just use a pair of numbers to represent the knight's position on the chess board.
 The first number will determine the column he's in and the second number will determine the row.
 
-![A chessboard with numbered rows and columns, showing a knight and red arrows pointing to squares it can move to](assets/images/a-fistful-of-monads/chess.png){.center width=760 height=447}
+![A chessboard with numbered rows and columns, showing a knight and red arrows pointing to squares it can move to](assets/images/a-fistful-of-monads/chess.png "hee haw im a horse"){.center width=760 height=447}
 
 Let's make a type synonym for the knight's current position on the chess board:
 
@@ -1149,7 +1149,7 @@ Later on, we'll see how to modify this function so that we also pass it the numb
 
 ## Monad laws {#monad-laws}
 
-![A dog dressed as a judge, with a gavel in front of it](assets/images/a-fistful-of-monads/judgedog.png){.right width=343 height=170}
+![A dog dressed as a judge, with a gavel in front of it](assets/images/a-fistful-of-monads/judgedog.png "the court finds you guilty of peeing all over everything"){.right width=343 height=170}
 
 Just like applicative functors, and functors before them, monads come with a few laws that all monad instances must abide by.
 Just because something is made an instance of the `Monad` type class doesn't mean that it's a monad, it just means that it was made an instance of a type class.

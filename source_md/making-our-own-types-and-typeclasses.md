@@ -1214,7 +1214,7 @@ We can use them to make anything from boolean values and weekday enumerations to
 
 ## Typeclasses 102 {#typeclasses-102}
 
-![A small blue bird perched on top of a traffic light](assets/images/making-our-own-types-and-typeclasses/trafficlight.png){.right width=175 height=480}
+![A small blue bird perched on top of a traffic light](assets/images/making-our-own-types-and-typeclasses/trafficlight.png "tweet"){.right width=175 height=480}
 
 So far, we've learned about some of the standard Haskell typeclasses and we've seen which types are in them.
 We've also learned how to automatically make our own types instances of the standard typeclasses by asking Haskell to derive the instances for us.
@@ -1580,7 +1580,7 @@ class Functor f where
     fmap :: (a -> b) -> f a -> f b
 ```
 
-![A rusty robot with a lambda on its chest, its parts floating separately](assets/images/making-our-own-types-and-typeclasses/functor.png){.right width=220 height=441}
+![A rusty robot with a lambda on its chest, its parts floating separately](assets/images/making-our-own-types-and-typeclasses/functor.png "I AM FUNCTOOOOR!!!"){.right width=220 height=441}
 
 Alright.
 We see that it defines one function, `fmap`, and doesn't provide any default implementation for it.
@@ -1737,7 +1737,7 @@ We'll go over the functor laws in more detail in one of the next chapters.
 
 ## Kinds and some type-foo {#kinds-and-some-type-foo}
 
-![An old martial arts master with a long white beard and orange robes](assets/images/making-our-own-types-and-typeclasses/typefoo.png){.right width=287 height=400}
+![An old martial arts master with a long white beard and orange robes](assets/images/making-our-own-types-and-typeclasses/typefoo.png "TYPE FOO MASTER"){.right width=287 height=400}
 
 Type constructors take other types as parameters to eventually produce concrete types.
 That kind of reminds me of functions, which take values as parameters to produce values.

@@ -155,7 +155,7 @@ applyTwice :: (a -> a) -> a -> a
 applyTwice f x = f (f x)
 ```
 
-![A purple octopus playing an electric guitar](assets/images/higher-order-functions/bonus.png){.right width=166 height=190}
+![A purple octopus playing an electric guitar](assets/images/higher-order-functions/bonus.png "rocktopus"){.right width=166 height=190}
 
 First of all, notice the type declaration.
 Before, we didn't need parentheses because `->` is naturally right-associative.
@@ -559,7 +559,7 @@ So use lambdas in this way when you want to make it explicit that your function 
 
 ## Only folds and horses {#folds}
 
-![A purple origami crane](assets/images/higher-order-functions/origami.png){.right width=220 height=221}
+![A purple origami crane](assets/images/higher-order-functions/origami.png "folded bird"){.right width=220 height=221}
 
 Back when we were dealing with recursion, we noticed a theme throughout many of the recursive functions that operated on lists.
 Usually, we'd have an edge case for the empty list.
@@ -668,7 +668,7 @@ We apply `(+3)` to `1` and prepend that to the accumulator and so the end value 
 Of course, we could have implemented this function with a left fold too.
 It would be `map' f xs = foldl (\acc x -> acc ++ [f x]) [] xs`, but the thing is that the `++` function is much more expensive than `:`, so we usually use right folds when we're building up new lists from a list.
 
-![A washing machine unfolded flat like a paper cutout](assets/images/higher-order-functions/washmachine.png){.right width=250 height=205}
+![A washing machine unfolded flat like a paper cutout](assets/images/higher-order-functions/washmachine.png "fold this up!"){.right width=250 height=205}
 
 If you reverse a list, you can do a right fold on it just like you would have done a left fold and vice versa.
 Sometimes you don't even have to do that.

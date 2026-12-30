@@ -2,7 +2,7 @@
 
 title: "FAQ"
 ---
-![A green turtle with a skeptical expression](assets/images/faq/turtle.png){.right width=349 height=204}
+![A green turtle with a skeptical expression](assets/images/faq/turtle.png "turtle???"){.right width=349 height=204}
 
 ## Can I put this tutorial on my site or change it or whatever? 
 
