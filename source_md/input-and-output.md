@@ -2138,8 +2138,8 @@ Another solution here would be to use exceptions.
 It's perfectly acceptable to use them in this context.
 A file not existing is an exception that arises from I/O, so catching it in I/O is fine and dandy.
 
-To deal with this by using exceptions, we're going to take advantage of the `catch`{.label .function} function from `System.IO.Error`.
-Its type is `catch :: IO a -> (IOError -> IO a) -> IO a`.
+To deal with this by using exceptions, we're going to take advantage of the `catch`{.label .function} function from `Control.Exception`.
+Its type is `catch :: Exception e => IO a -> (e -> IO a) -> IO a`.
 It takes two parameters.
 The first one is an I/O action.
 For instance, it could be an I/O action that tries to open a file.
@@ -2154,7 +2154,8 @@ The first parameter is the thing to try, kind of like the stuff in the *try* blo
 The second parameter is the handler that takes an exception, just like most *catch* blocks take exceptions that you can then examine to see what happened.
 The handler is invoked if an exception is thrown.
 
-The handler takes a value of type `IOError`, which is a value that signifies that an I/O exception occurred.
+The `e` in that type can be any type of exception, and the type of our handler determines which exceptions get caught.
+We're only interested in I/O exceptions, so our handler takes a value of type `IOError`, which is a value that signifies that an I/O exception occurred.
 It also carries information regarding the type of the exception that was thrown.
 How this type is implemented depends on the implementation of the language itself, which means that we can't inspect values of the type `IOError` by pattern matching against them, just like we can't pattern match against values of type <code>IO *something*</code>.
 We can use a bunch of useful predicates to find out stuff about values of type `IOError` as we'll learn in a second.
@@ -2164,7 +2165,7 @@ So let's put our new friend `catch` to use!
 ```{.haskell:hs}
 import System.Environment
 import System.IO
-import System.IO.Error
+import Control.Exception
 
 main = toTry `catch` handler
 
@@ -2205,6 +2206,7 @@ Let's modify our program to catch only the exceptions caused by a file not exist
 import System.Environment
 import System.IO
 import System.IO.Error
+import Control.Exception
 
 main = toTry `catch` handler
 
@@ -2275,6 +2277,7 @@ Let's modify our program to print out the file path that's responsible for the e
 import System.Environment
 import System.IO
 import System.IO.Error
+import Control.Exception
 
 main = toTry `catch` handler
 
