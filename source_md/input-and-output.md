@@ -3,7 +3,7 @@ chapter: 9
 title: "Input and Output"
 ---
 
-![poor dog](assets/images/input-and-output/dognap.png){.right width=261 height=382}
+![A masked man in a suit, smoking, holds a dog hostage with a banana pointed at its head](assets/images/input-and-output/dognap.png "poor dog"){.right width=261 height=382}
 
 We've mentioned that Haskell is a purely functional language.
 Whereas in imperative languages you usually get things done by giving the computer a series of steps to execute, functional programming is more of defining what stuff is.
@@ -25,7 +25,7 @@ With those two parts separated, we can still reason about our pure program and t
 
 ## Hello, world! {#hello-world}
 
-![HELLO!](assets/images/input-and-output/helloworld.png){.left width=223 height=179}
+![A smiling planet Earth wearing an orange hat and waving](assets/images/input-and-output/helloworld.png "HELLO!"){.left width=223 height=179}
 
 Up until now, we've always loaded our functions into GHCi to test them out and play with them.
 We've also explored the standard library functions that way.
@@ -125,7 +125,7 @@ ghci> :t getLine
 getLine :: IO String
 ```
 
-![luggage](assets/images/input-and-output/luggage.png){.left width=204 height=200}
+![The Luggage from Discworld, a wooden chest walking on many little feet](assets/images/input-and-output/luggage.png){.left width=204 height=200}
 
 Aha, o-kay.
 `getLine` is an I/O action that contains a result type of `String`.
@@ -637,7 +637,7 @@ That I/O action will, when performed, print beautiful poetry to your terminal.
 
 ## Files and streams {#files-and-streams}
 
-![streams](assets/images/input-and-output/streams.png){.right width=464 height=322}
+![A man with a feather in his hair paddling a canoe](assets/images/input-and-output/streams.png "streams"){.right width=464 height=322}
 
 `getChar` is an I/O action that reads a single character from the terminal.
 `getLine` is an I/O action that reads a line from the terminal.
@@ -956,7 +956,7 @@ type FilePath = String
 data IOMode = ReadMode | WriteMode | AppendMode | ReadWriteMode
 ```
 
-![A FILE IN A CAKE!!!](assets/images/input-and-output/file.png){.left width=232 height=340}
+![A prisoner in a striped uniform happily holding up a knife he found in a cake](assets/images/input-and-output/file.png "A FILE IN A CAKE!!!"){.left width=232 height=340}
 
 Just like our type that represents the seven possible values for the days of the week, this type is an enumeration that represents what we want to do with our opened file.
 Very simple.
@@ -1017,7 +1017,7 @@ withFile' path mode f = do
     return result
 ```
 
-![butter toast](assets/images/input-and-output/edd.png){.right width=246 height=360}
+![Ed from Ed, Edd n Eddy, grinning and walking in his long green jacket](assets/images/input-and-output/edd.png "butter toast"){.right width=246 height=360}
 
 We know the result will be an I/O action so we can just start off with a `do`.
 First we open the file and get a handle from it.
@@ -1252,7 +1252,7 @@ Take salad out of the oven
 
 ## Command line arguments {#command-line-arguments}
 
-![COMMAND LINE ARGUMENTS!!! ARGH](assets/images/input-and-output/arguments.png){width=449 height=380 .right}
+![A nervous soldier facing a furious, short army officer whose medals are shaped like exclamation and question marks](assets/images/input-and-output/arguments.png "COMMAND LINE ARGUMENTS!!! ARGH"){width=449 height=380 .right}
 
 Dealing with command line arguments is pretty much a necessity if you want to make a script or application that runs on a terminal.
 Luckily, Haskell's standard library has a nice way of getting command line arguments of a program.
@@ -1459,7 +1459,7 @@ remove [fileName, numberString] = do
     renameFile tempName fileName
 ```
 
-![fresh baked salad](assets/images/input-and-output/salad.png){.left width=143 height=200}
+![A steaming bowl of salad](assets/images/input-and-output/salad.png "fresh baked salad"){.left width=143 height=200}
 
 To summarize our solution: we made a dispatch association that maps from commands to functions that take some command line arguments and return an I/O action.
 We see what the command is and based on that we get the appropriate function from the dispatch list.
@@ -1500,7 +1500,7 @@ Another way is to use exceptions, which we will meet soon.
 
 ## Randomness {#randomness}
 
-![this picture is the ultimate source of randomness and wackiness](assets/images/input-and-output/random.png){width=358 height=362 .right}
+![A wacky jumble including a monkey on a unicycle, a pink bird in novelty glasses, a wedge of cheese, a turtle and balloons](assets/images/input-and-output/random.png "this picture is the ultimate source of randomness and wackiness"){width=358 height=362 .right}
 
 Many times while programming, you need to get some random data.
 Maybe you're making a game where a die needs to be thrown or you need to generate some test data to test out your program.
@@ -1810,7 +1810,7 @@ askForNumber gen = do
         askForNumber newGen
 ```
 
-![jack of diamonds](assets/images/input-and-output/jackofdiamonds.png){.left width=313 height=280}
+![A jack of diamonds playing card](assets/images/input-and-output/jackofdiamonds.png){.left width=313 height=280}
 
 We make a function `askForNumber`, which takes a random number generator and returns an I/O action that will prompt the user for a number and tell him if he guessed it right.
 In that function, we first generate a random number and a new generator based on the generator that we got as a parameter and call them `randNumber` and `newGen`.
@@ -1876,7 +1876,7 @@ Both approaches are valid but I like the first one more since it does less stuff
 
 ## Bytestrings {#bytestrings}
 
-![like normal string, only they byte ... what a pedestrian pun this is](assets/images/input-and-output/chainchomp.png){.right width=306 height=390}
+![A Chain Chomp from Super Mario, snapping on its chain](assets/images/input-and-output/chainchomp.png "like normal string, only they byte ... what a pedestrian pun this is"){.right width=306 height=390}
 
 Lists are a cool and useful data structure.
 So far, we've used them pretty much everywhere.
@@ -2029,7 +2029,7 @@ I usually write programs by using normal strings and then convert them to use by
 
 ## Exceptions {#exceptions}
 
-![timberr!!!!](assets/images/input-and-output/timber.png){.left width=308 height=394}
+![A pine tree falling over](assets/images/input-and-output/timber.png "timberr!!!!"){.left width=308 height=394}
 
 All languages have procedures, functions, and pieces of code that might fail in some way.
 That's just a fact of life.
@@ -2069,7 +2069,7 @@ ghci> head []
 *** Exception: Prelude.head: empty list
 ```
 
-![Stop right there, criminal scum! Nobody breaks the law on my watch! Now pay your fine or it's off to jail.](assets/images/input-and-output/police.png){width=241 height=328 .left}
+![A police officer holding up a stop sign](assets/images/input-and-output/police.png "Stop right there, criminal scum! Nobody breaks the law on my watch! Now pay your fine or it's off to jail."){width=241 height=328 .left}
 
 Pure code can throw exceptions, but they can only be caught in the I/O part of our code (when we're inside a `do` block that goes into `main`).
 That's because you don't know when (or if) anything will be evaluated in pure code, because it is lazy and doesn't have a well-defined order of execution, whereas I/O code does.
@@ -2147,7 +2147,7 @@ The second one is the so-called handler.
 If the first I/O action passed to `catch` throws an I/O exception, that exception gets passed to the handler, which then decides what to do.
 So the final result is an I/O action that will either act the same as the first parameter or it will do what the handler tells it if the first I/O action throws an exception.
 
-![non sequitor](assets/images/input-and-output/puppy.png){.right width=334 height=240}
+![A brown and black puppy with big green eyes and its tongue out](assets/images/input-and-output/puppy.png "non sequitor"){.right width=334 height=240}
 
 If you're familiar with *try-catch* blocks in languages like Java or Python, the `catch` function is similar to them.
 The first parameter is the thing to try, kind of like the stuff in the *try* block in other, imperative languages.

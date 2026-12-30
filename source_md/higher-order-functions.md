@@ -3,7 +3,7 @@ chapter: 6
 title: "Higher Order Functions"
 ---
 
-![sun](assets/images/higher-order-functions/sun.png){.right width=203 height=183}
+![A smiling sun](assets/images/higher-order-functions/sun.png){.right width=203 height=183}
 
 Haskell functions can take functions as parameters and return functions as return values.
 A function that does either of those is called a higher order function.
@@ -33,7 +33,7 @@ ghci> (max 4) 5
 5
 ```
 
-![haskell curry](assets/images/higher-order-functions/curry.png){.left width=160 height=238}
+![A portrait of an older man in a suit, signed Haskell Curry](assets/images/higher-order-functions/curry.png){.left width=160 height=238}
 
 Putting a space between two things is simply **function application**.
 The space is sort of like an operator and it has the highest precedence.
@@ -155,7 +155,7 @@ applyTwice :: (a -> a) -> a -> a
 applyTwice f x = f (f x)
 ```
 
-![rocktopus](assets/images/higher-order-functions/bonus.png){.right width=166 height=190}
+![A purple octopus playing an electric guitar](assets/images/higher-order-functions/bonus.png "rocktopus"){.right width=166 height=190}
 
 First of all, notice the type declaration.
 Before, we didn't need parentheses because `->` is naturally right-associative.
@@ -352,7 +352,7 @@ quicksort (x:xs) =
     in  smallerSorted ++ [x] ++ biggerSorted
 ```
 
-![map](assets/images/higher-order-functions/map.png){.left width=210 height=115}
+![A folded map with an X marking a spot](assets/images/higher-order-functions/map.png){.left width=210 height=115}
 
 Mapping and filtering is the bread and butter of every functional programmer's toolbox.
 Uh.
@@ -487,7 +487,7 @@ So that's like writing `(4*) 5` or just `4 * 5`.
 
 ## Lambdas {#lambdas}
 
-![lambda](assets/images/higher-order-functions/lambda.png){.right width=203 height=230}
+![Gordon Freeman from Half-Life, with a lambda symbol on his orange chest armor](assets/images/higher-order-functions/lambda.png){.right width=203 height=230}
 
 Lambdas are basically anonymous functions that are used because we need some functions only once.
 Normally, we make a lambda with the sole purpose of passing it to a higher-order function.
@@ -506,7 +506,7 @@ numLongChains = length (filter (\xs -> length xs > 15) (map chain [1..100]))
 Lambdas are expressions, that's why we can just pass them like that.
 The expression `(\xs -> length xs > 15)` returns a function that tells us whether the length of the list passed to it is greater than 15.
 
-![lamb](assets/images/higher-order-functions/lamb.png){.left width=200 height=134}
+![A white lamb](assets/images/higher-order-functions/lamb.png){.left width=200 height=134}
 
 People who are not well acquainted with how currying and partial application works often use lambdas where they don't need to.
 For instance, the expressions `map (+3) [1,6,3,2]` and `map (\x -> x + 3) [1,6,3,2]` are equivalent since both `(+3)` and `(\x -> x + 3)` are functions that take a number and add 3 to it.
@@ -559,7 +559,7 @@ So use lambdas in this way when you want to make it explicit that your function 
 
 ## Only folds and horses {#folds}
 
-![folded bird](assets/images/higher-order-functions/origami.png){.right width=220 height=221}
+![A purple origami crane](assets/images/higher-order-functions/origami.png "folded bird"){.right width=220 height=221}
 
 Back when we were dealing with recursion, we noticed a theme throughout many of the recursive functions that operated on lists.
 Usually, we'd have an edge case for the empty list.
@@ -593,7 +593,7 @@ ghci> sum' [3,5,2,1]
 11
 ```
 
-![foldl](assets/images/higher-order-functions/foldl.png){.left width=172 height=348}
+![Diagram of summing [3,5,2,1] with a left fold: 0 + 3 leaves [5,2,1], 3 + 5 leaves [2,1], 8 + 2 leaves [1], and 10 + 1 gives 11](assets/images/higher-order-functions/foldl.png){.left width=172 height=348}
 
 Let's take an in-depth look into how this fold happens.
 `\acc x -> acc + x` is the binary function.
@@ -668,7 +668,7 @@ We apply `(+3)` to `1` and prepend that to the accumulator and so the end value 
 Of course, we could have implemented this function with a left fold too.
 It would be `map' f xs = foldl (\acc x -> acc ++ [f x]) [] xs`, but the thing is that the `++` function is much more expensive than `:`, so we usually use right folds when we're building up new lists from a list.
 
-![fold this up!](assets/images/higher-order-functions/washmachine.png){.right width=250 height=205}
+![A washing machine unfolded flat like a paper cutout](assets/images/higher-order-functions/washmachine.png "fold this up!"){.right width=250 height=205}
 
 If you reverse a list, you can do a right fold on it just like you would have done a left fold and vice versa.
 Sometimes you don't even have to do that.
@@ -832,7 +832,7 @@ First of all, let's check out how it's defined:
 f $ x = f x
 ```
 
-![dollar](assets/images/higher-order-functions/dollar.png){.left width=180 height=136}
+![A green dollar bill](assets/images/higher-order-functions/dollar.png){.left width=180 height=136}
 
 What the heck?
 What is this useless operator?
@@ -865,7 +865,7 @@ ghci> map ($ 3) [(4+), (10*), (^2), sqrt]
 
 ## Function composition {#composition}
 
-In mathematics, function composition is defined like this: ![ (f . g)(x) = f(g(x))](assets/images/higher-order-functions/composition.png), meaning that composing two functions produces a new function that, when called with a parameter, let's say *x*, is the equivalent of calling *g* with the parameter *x* and then calling the *f* with that result.
+In mathematics, function composition is defined like this: ![(f ∘ g)(x) = f(g(x))](assets/images/higher-order-functions/composition.png), meaning that composing two functions produces a new function that, when called with a parameter, let's say *x*, is the equivalent of calling *g* with the parameter *x* and then calling the *f* with that result.
 
 In Haskell, function composition is pretty much the same thing.
 We do function composition with the `.` function, which is defined like so:
@@ -875,7 +875,7 @@ We do function composition with the `.` function, which is defined like so:
 f . g = \x -> f (g x)
 ```
 
-![notes](assets/images/higher-order-functions/notes.png){.left width=230 height=198}
+![A treble clef and musical notes on a staff](assets/images/higher-order-functions/notes.png){.left width=230 height=198}
 
 Mind the type declaration.
 `f` must take as its parameter a value that has the same type as `g`'s return value.

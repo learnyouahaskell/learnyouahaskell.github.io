@@ -5,7 +5,7 @@ title: "Recursion"
 
 ## Hello recursion! {#hello-recursion}
 
-![SOVIET RUSSIA](assets/images/recursion/recursion.png){.left width=250 height=179}
+![Russian nesting dolls, one opened to reveal another inside](assets/images/recursion/recursion.png "SOVIET RUSSIA"){.left width=250 height=179}
 
 We mention recursion briefly in the previous chapter.
 In this chapter, we'll take a closer look at recursion, why it's important to Haskell and how we can work out very concise and elegant solutions to problems by thinking recursively.
@@ -99,7 +99,7 @@ maximum' (x:xs) = max x (maximum' xs)
 How's that for elegant!
 In essence, the maximum of a list is the max of the first element and the maximum of the tail.
 
-![max](assets/images/recursion/maxs.png){.center width=651 height=267}
+![Diagram of recursion: maximum' [2,5,1] = max 2 (maximum' [5,1] = max 5 (maximum' [1] = 1))](assets/images/recursion/maxs.png){.center width=651 height=267}
 
 ## A few more recursive functions {#a-few-more-recursive-functions}
 
@@ -146,7 +146,7 @@ take' _ []     = []
 take' n (x:xs) = x : take' (n-1) xs
 ```
 
-![painter](assets/images/recursion/painter.png){.right width=350 height=276}
+![A painter painting a picture of a painter painting the same picture, repeating inward](assets/images/recursion/painter.png){.right width=350 height=276}
 
 The first pattern specifies that if we try to take a 0 or negative number of elements, we get an empty list.
 Notice that we're using `_` to match the list because we don't really care what it is in this case.
@@ -237,7 +237,7 @@ While it takes upwards of 10 lines to implement quicksort in imperative language
 Quicksort has become a sort of poster child for Haskell.
 Therefore, let's implement it here, even though implementing quicksort in Haskell is considered really cheesy because everyone does it to showcase how elegant Haskell is.
 
-![quickman](assets/images/recursion/quickman.png){.left width=180 height=235}
+![Quick Man from Mega Man, a red and yellow robot with a large V-shaped crest](assets/images/recursion/quickman.png){.left width=180 height=235}
 
 So, the type signature is going to be `quicksort :: (Ord a) => [a] -> [a]`.
 No surprises there.
@@ -280,7 +280,7 @@ We sort the two lists using the same function.
 Eventually, we'll break it up so much that we reach empty lists and an empty list is already sorted in a way, by virtue of being empty.
 Here's an illustration:
 
-![quicksort](assets/images/recursion/quicksort.png){.center width=799 height=332}
+![Diagram of quicksort on [5,1,9,4,6,7,3]: with pivot 5 it splits into [1,4,3] ++ [5] ++ [9,6,7], and each sublist is split around its first element in the same way until only empty lists remain](assets/images/recursion/quicksort.png){.center width=799 height=332}
 
 An element that is in place and won't move anymore is represented in [orange]{style=color:#FF6600;font-weight:bold;}.
 If you read them from left to right, you'll see the sorted list.
@@ -301,7 +301,7 @@ A product of a list is the first element of the list times the product of the re
 The length of a list is one plus the length of the tail of the list.
 Et cetera, et cetera...
 
-![brain](assets/images/recursion/brain.png){.left width=250 height=219}
+![A brain with a thought bubble containing another brain](assets/images/recursion/brain.png){.left width=250 height=219}
 
 Of course, these also have edge cases.
 Usually the edge case is some scenario where a recursive application doesn't make sense.

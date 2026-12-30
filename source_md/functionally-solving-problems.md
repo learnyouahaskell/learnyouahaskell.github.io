@@ -27,7 +27,7 @@ Every time a number is encountered, push it onto the stack.
 When we encounter an operator, take the two numbers that are on top of the stack (we also say that we *pop* them), use the operator and those two and then push the resulting number back onto the stack.
 When you reach the end of the expression, you should be left with a single number if the expression was well-formed and that number represents the result.
 
-![this expression](assets/images/functionally-solving-problems/rpn.png){.center width=626 height=224}
+![Diagram of the stack while evaluating 10 4 3 + 2 * -: it holds 10; then 10, 4; then 10, 4, 3; after + it holds 10, 7; then 10, 7, 2; after * it holds 10, 14; after - it holds -4](assets/images/functionally-solving-problems/rpn.png){.center width=626 height=224}
 
 Let's go over the expression `10 4 3 + 2 * -` together!
 First we push `10` onto the stack and the stack is now `10`.
@@ -55,7 +55,7 @@ So it will probably be something like `solveRPN :: (Num a) => String -> a`.
 In Haskell, a function's type declaration tells us a whole lot about the function, due to the very strong type system.
 :::
 
-![HA HA HA](assets/images/functionally-solving-problems/calculator.png){.left width=220 height=190}
+![A pocket calculator with the word BOOBIES spelled out on its display](assets/images/functionally-solving-problems/calculator.png "HA HA HA"){.left width=220 height=190}
 
 Cool.
 When implementing a solution to a problem in Haskell, it's also good to think back on how you did it by hand and maybe try to see if you can gain any insight from that.
@@ -232,7 +232,7 @@ It takes you a fixed amount of time to travel from one crossroads to another.
 It's up to you to find the optimal path to take so that you get to London as fast as you can!
 You start on the left side and can either cross to the other main road or go forward.
 
-![Heathrow - London](assets/images/functionally-solving-problems/roads.png){.center width=780 height=237}
+![A road map from Heathrow airport to London, with two main roads A and B joined by crossroads, travel times on each segment and a dashed red line marking a route](assets/images/functionally-solving-problems/roads.png){.center width=780 height=237}
 
 As you can see in the picture, the shortest path from Heathrow to London in this case is to start on main road B, cross over, go forward on A, cross over again and then go forward twice on B.
 If we take this path, it takes us 75 minutes.
@@ -280,7 +280,7 @@ We also won't be able to say for certain that our solution is the optimal one, w
 That's not a good solution then.
 Here's a simplified picture of our road system:
 
-![roads](assets/images/functionally-solving-problems/roads_simple.png){.center width=686 height=245}
+![The road system as a diagram. Road A has segments of length 50, 5, 40 and 10 between points A1 to A4. Road B has segments of length 10, 90, 2 and 8 between points B1 to B4. Crossroads join A1 and B1 (30), A2 and B2 (20), A3 and B3 (25), and A4 and B4 (0)](assets/images/functionally-solving-problems/roads_simple.png){.center width=686 height=245}
 
 Alright, can you figure out what the shortest path to the first crossroads (the first blue dot on A, marked *A1*) on road A is?
 That's pretty trivial.
@@ -438,7 +438,7 @@ roadStep (pathA, pathB) (Section a b c) =
     in  (newPathToA, newPathToB)
 ```
 
-![this is you](assets/images/functionally-solving-problems/guycar.png){.right width=420 height=381}
+![A laughing man in a hat driving a small orange car](assets/images/functionally-solving-problems/guycar.png "this is you"){.right width=420 height=381}
 
 What's going on here?
 First, calculate the optimal price on road A based on the best so far on A and we do the same for B.

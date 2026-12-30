@@ -5,7 +5,7 @@ title: "Syntax in Functions"
 
 ## Pattern matching {#pattern-matching}
 
-![four!](assets/images/syntax-in-functions/pattern.png){.right width=162 height=250}
+![A golfer in a matching diamond-patterned cap, vest and socks, standing by a golf bag](assets/images/syntax-in-functions/pattern.png "four!"){.right width=162 height=250}
 
 This chapter will cover some of Haskell's cool syntactic constructs and we'll start with pattern matching.
 Pattern matching consists of specifying patterns to which some data should conform and then checking to see if it does and deconstructing the data according to those patterns.
@@ -260,7 +260,7 @@ It would make sense to match stuff against `(xs ++ [x,y,z])` or just `(xs ++ [x]
 
 ## Guards, guards! {#guards-guards}
 
-![guards](assets/images/syntax-in-functions/guards.png){.left width=83 height=180}
+![A royal guard with a red tunic and a very tall black bearskin hat](assets/images/syntax-in-functions/guards.png){.left width=83 height=180}
 
 Whereas patterns are a way of making sure a value conforms to some form and deconstructing it, guards are a way of testing whether some property of a value (or several of them) are true or false.
 That sounds a lot like an if statement and it's very similar.
@@ -471,7 +471,7 @@ cylinder r h =
     in  sideArea + 2 * topArea
 ```
 
-![let it be](assets/images/syntax-in-functions/letitbe.png){.right width=215 height=240}
+![George Harrison of the Beatles, laughing, a nod to the song Let It Be](assets/images/syntax-in-functions/letitbe.png "let it be"){.right width=215 height=240}
 
 The form is `let <bindings> in <expression>`.
 The names that you define in the `let` part are accessible to the expression after the `in` part.
@@ -571,7 +571,7 @@ That way, the function body is closer to its name and type declaration and to so
 
 ## Case expressions {#case-expressions}
 
-![case](assets/images/syntax-in-functions/case.png){.right width=185 height=164}
+![A smiling brown briefcase](assets/images/syntax-in-functions/case.png){.right width=185 height=164}
 
 Many imperative languages (C, C++, Java, etc.) have case syntax and if you've ever programmed in them, you probably know what it's about.
 It's about taking a variable and then executing blocks of code for specific values of that variable and then maybe including a catch-all block of code in case the variable has some value for which we didn't set up a case.
