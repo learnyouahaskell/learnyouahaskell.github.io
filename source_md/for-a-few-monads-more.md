@@ -153,6 +153,9 @@ applyLog :: (Monoid m) => (a,m) -> (a -> (b,m)) -> (b,m)
 applyLog (x,log) f = let (y,newLog) = f x in (y,log <> newLog)
 ```
 
+Actually, this code works for any semigroup, not just monoids.
+But I'll just ignore that, as we'll be using an identity value shortly anyway.
+
 Because the accompanying value can now be any monoid value, we no longer have to think of the tuple as a value and a log, but now we can think of it as a value with an accompanying monoid value.
 For instance, we can have a tuple that has an item name and an item price as the monoid value.
 We just use the `Sum` newtype to make sure that the prices get added as we operate with the items.
@@ -526,12 +529,14 @@ fromDiffList (DiffList f) = f []
 To make a normal list into a difference list we just do what we did before and make it a function that prepends it to another list.
 Because a difference list is a function that prepends something to another list, if we just want that something, we apply the function to an empty list!
 
-Here's the `Monoid` instance:
+Here are the `Semigroup` and `Monoid` instances:
 
 ```{.haskell:hs}
+instance Semigroup (DiffList a) where
+    DiffList f <> DiffList g = DiffList (\xs -> f (g xs))
+
 instance Monoid (DiffList a) where
     mempty = DiffList (\xs -> [] ++ xs)
-    (DiffList f) <> (DiffList g) = DiffList (\xs -> f (g xs))
 ```
 
 Notice how for lists, `mempty` is just the `id` function and `<>` is actually just function composition.
@@ -923,7 +928,7 @@ ghci> runState stackManip [5,8,2,1]
 (5,[8,2,1])
 ```
 
-We didn't have to bind the second `pop` to `a` because we didn't use that `a` at all.
+We didn't have to bind the first `pop` to `a` because we didn't use that `a` at all.
 So we could have written it like this:
 
 ```{.haskell:hs}
@@ -1694,7 +1699,7 @@ Just 401
 
 In this example we first composed two normal functions, applied the resulting function to `4` and then we composed two monadic functions and fed `Just 4` to the resulting function with `>>=`.
 
-If we have a bunch of functions in a list, we can compose them one all into one big function by just using `id` as the starting accumulator and the `.` function as the binary function.
+If we have a bunch of functions in a list, we can compose them all into one big function by just using `id` as the starting accumulator and the `.` function as the binary function.
 Here's an example:
 
 ```{.haskell:hs}
@@ -1704,7 +1709,7 @@ ghci> f 1
 ```
 
 The function `f` takes a number and then adds `1` to it, multiplies the result by `100` and then adds `1` to that.
-Anyway, we can compose monadic functions in the same way, only instead normal composition we use `<=<` and instead of `id` we use `return`.
+Anyway, we can compose monadic functions in the same way, only instead of normal composition we use `<=<` and instead of `id` we use `return`.
 We don't have to use a `foldM` over a `foldr` or anything because the `<=<` function makes sure that composition happens in a monadic fashion.
 
 When we were getting to know the list monad in the [previous chapter](a-fistful-of-monads.html#the-list-monad), we used it to figure out if a knight can go from one position on a chessboard to another in exactly three moves.
@@ -1751,7 +1756,7 @@ canReachIn x start end = end `elem` inMany x start
 
 In this section, we're going to look at an example of how a type gets made, identified as a monad and then given the appropriate `Monad` instance.
 We don't usually set out to make a monad with the sole purpose of making a monad.
-Instead, we usually make a type that whose purpose is to model an aspect of some problem and then later on if we see that the type represents a value with a context and can act like a monad, we give it a `Monad` instance.
+Instead, we usually make a type whose purpose is to model an aspect of some problem and then later on if we see that the type represents a value with a context and can act like a monad, we give it a `Monad` instance.
 
 As we've seen, lists are used to represent non-deterministic values.
 A list like `[3,5,9]` can be viewed as a single non-deterministic value that just can't decide what it's going to be.
@@ -1870,7 +1875,7 @@ thisSituation = Prob
 ```
 
 Notice that its type is `Prob (Prob Char)`.
-So now that we've figure out how to flatten a nested probability list, all we have to do is write the code for this and then we can write `>>=` simply as `join (fmap f m)` and we have ourselves a monad!
+So now that we've figured out how to flatten a nested probability list, all we have to do is write the code for this and then we can write `>>=` simply as `join (fmap f m)` and we have ourselves a monad!
 So here's `flatten`, which we'll use because the name `join` is already taken:
 
 ```{.haskell:hs}

@@ -18,11 +18,16 @@ The whole thing is completely free to read online, but the original is also avai
 
 *This is still a work in progress. Happy for any suggestions or feedback!*
 
+## Translations
+
+Readers have translated the book into other languages: see the list in the [FAQ](https://learnyouahaskell.github.io/faq.html#is-this-book-available-in-other-languages).
+Made a translation of your own? Tell us about it in the [discussions](https://github.com/learnyouahaskell/learnyouahaskell.github.io/discussions) and we'll add it to the list.
+
 ## TODOs:
 - [ ] refactor web code
 - [ ] make UI more modern (whilst retaining as much of the original "feel" as possible)
 - [x] make content pages mobile-friendly (*still needs work)
-- [ ] make index page mobile-friendly
+- [x] make index page mobile-friendly
 - [x] prepare "content edit request" interface on GitHub
 - [ ] add exercises
 - [ ] update content (just overall, the outdated parts)
