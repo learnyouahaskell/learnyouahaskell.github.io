@@ -803,7 +803,7 @@ Once we've done the scan, we just see how many sums are under $1000$.
 The first sum in the scanlist will be $1$, normally.
 The second will be $1 + \sqrt 2$.
 The third will be $1 + \sqrt 2 + \sqrt 3$.
-If there are $n$ sums under 1000, then it takes $n + 1$ elements for the sum to exceed $1000$.
+If there are $n$ sums under $1000$, then it takes $n + 1$ elements for the sum to exceed $1000$.
 
 ```{.haskell:hs}
 sqrtSums :: Int
