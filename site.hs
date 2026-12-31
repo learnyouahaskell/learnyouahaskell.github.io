@@ -30,9 +30,9 @@ import Text.Pandoc.Class (runIO)
 import Text.Pandoc.Readers.Markdown (readMarkdown)
 import Text.Pandoc.Options
   ( Extension (Ext_implicit_figures),
-    HTMLMathMethod (MathML),
+    MathMethod (MathML),
     ReaderOptions (readerExtensions),
-    WriterOptions (writerHTMLMathMethod),
+    WriterOptions (writerMathMethod),
   )
 import Text.Pandoc.Extensions (disableExtension)
 import System.Directory (listDirectory)
@@ -204,7 +204,7 @@ customReaderOptions = defaultHakyllReaderOptions
 customWriterOptions :: WriterOptions
 customWriterOptions =
   defaultHakyllWriterOptions
-    { writerHTMLMathMethod = MathML
+    { writerMathMethod = MathML
     }
 
 -- Helper function to pair each element with its previous and next elements
